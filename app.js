@@ -6,6 +6,7 @@
   // Ollie asked for a clean slate on 29 Dec 2026, 15:01 UTC. Runs once on each phone.
   try { C.startOver(store, '2026-12-29', Date.UTC(2026, 11, 29, 15, 1, 57)); } catch (_) {}
   let state = C.load(store);
+  { const s = C.raiseTargets(state, STREAMS); if (s !== state) { state = s; try { C.save(store, s); } catch (_) {} } }
   const commit = s => { state = s; try { C.save(store, s); } catch (_) { toast("Couldn't save. Your phone may be out of space."); } };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const P = { streams: '<path d="M5 19V9M12 19V5M19 19v-7"/>', chart: '<path d="M4 17l5-6 4 3 7-8"/>', back: '<path d="M15 5l-7 7 7 7"/>', tick: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', play: '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>', more: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.4"/>' };
@@ -56,13 +57,13 @@
   }
   function progress() {
     const by = {}; state.log.forEach(e => (by[e.day] = by[e.day] || []).push(e));
-    const days = Object.keys(by).sort().reverse(), names = {}; STREAMS.forEach(s => s.steps.forEach(p => { names[C.key(s, p)] = { s, p }; }));
+    const days = Object.keys(by).sort().reverse(), names = {}; STREAMS.forEach(s => { s.steps.forEach(p => { names[C.key(s, p)] = { s, p }; }); (s.retired || []).forEach(p => { names[C.key(s, p)] = { s, p, gone: true }; }); });
     const now = new Date(), dow = (now.getDay() + 6) % 7, cells = [];
     for (let w = 11; w >= 0; w--) { let c = ''; for (let d = 0; d < 7; d++) { const x = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dow - w * 7 + d); c += `<i class="${x > now ? 'off' : by[C.dayOf(x.getTime())] ? 'on' : ''}"></i>`; } cells.push(`<div>${c}</div>`); }
     const since = C.dayOf(new Date(now.getFullYear(), now.getMonth(), now.getDate() - dow - 77).getTime()), n = days.filter(d => d >= since).length;
     return `<section class="card"><div class="chead"><h2>Last 12 weeks</h2><span class="num">${n} ${n === 1 ? 'day' : 'days'} trained</span></div><div class="week" aria-hidden="true">${cells.join('')}</div>${n ? '' : '<p class="pad">Each day you save a set gets filled in here.</p>'}</section>
-    ${days.slice(0, 30).map(d => { const ks = {}; by[d].forEach(e => (ks[e.k] = ks[e.k] || []).push(e)); return `<section class="card"><div class="chead"><h2>${niceDay(d)}</h2></div><ul class="rows">${Object.entries(ks).map(([k, es]) => { const x = names[k]; if (!x) return ''; const h = C.goal(x.p).hold;
-      return `<li><a class="piece log" href="#/s/${x.s.id}/${x.p.id}"><span>${esc(x.p.name)}<small>${esc(x.s.name)}</small></span><span class="v num">${es.map(e => e.n).join(', ')} ${h ? 'sec' : 'reps'}</span></a></li>`; }).join('')}</ul></section>`; }).join('')}
+    ${days.slice(0, 30).map(d => { const ks = {}; by[d].forEach(e => (ks[e.k] = ks[e.k] || []).push(e)); return `<section class="card"><div class="chead"><h2>${niceDay(d)}</h2></div><ul class="rows">${Object.entries(ks).map(([k, es]) => { const x = names[k]; if (!x) return ''; const h = (x.gone ? x.p : x.p.target).type === 'hold', body = `<span>${esc(x.p.name)}<small>${esc(x.s.name)}${x.gone ? ', no longer in the stream' : ''}</small></span><span class="v num">${es.map(e => e.n).join(', ')} ${h ? 'sec' : 'reps'}</span>`;
+      return `<li>${x.gone ? `<div class="piece log">${body}</div>` : `<a class="piece log" href="#/s/${x.s.id}/${x.p.id}">${body}</a>`}</li>`; }).join('')}</ul></section>`; }).join('')}
     <section class="card"><div class="chead"><h2>Backup</h2></div><p class="pad">Your progress is saved on this phone only. Keep a copy somewhere safe now and then.</p><div class="rows"><button class="piece act" data-do="backup">Save a backup</button><button class="piece act" data-do="restore">Restore from a backup</button></div></section>`;
   }
 
@@ -203,7 +204,7 @@
   }
   $('#restoreFile').addEventListener('change', async e => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-    try { const s = C.restore(await f.text()); ask('Restore this backup?', `It has ${s.log.length} sets, and replaces everything on this phone now.`, [['Restore', () => { commit(s); render(true); toast('Restored'); }]]); } catch (err) { toast(err.message); }
+    try { const s = C.restore(await f.text()); ask('Restore this backup?', `It has ${s.log.length} sets, and replaces everything on this phone now.`, [['Restore', () => { commit(C.raiseTargets(s, STREAMS)); render(true); toast('Restored'); }]]); } catch (err) { toast(err.message); }
   });
 
   // ---- doing a set. You're often upside down, so sound carries it: short pips to get ready, one long to go, a pip every 10 seconds, three high at the target.

@@ -64,6 +64,17 @@
     store.setItem(KEY + '-unreadable', raw); // keep it, never overwrite the only copy
     return empty();
   }
+  // A raised target has to be earned again: a tick made by hand against the old one comes off, once. Sets are left alone, since a hit is always worked out against today's target.
+  function raiseTargets(state, streams) {
+    const seen = { ...state.seen }, manual = { ...state.manual }; let changed = false;
+    for (const s of streams) for (const p of s.steps) {
+      if (!p.target_changed) continue;
+      const k = key(s, p), t = p.target, now = [t.type, t.sets, t.reps, t.seconds].map(x => x || '').join('/');
+      if (seen[k] === now) continue;
+      seen[k] = now; changed = true; if (manual[k]) delete manual[k];
+    }
+    return changed ? { ...state, manual, seen } : state;
+  }
   // Wipes progress from before `at`, once per id, and keeps a copy of what was there. Anything logged since stays.
   function startOver(store, id, at) {
     if (store.getItem(KEY + '-fresh') === id) return;
@@ -92,6 +103,6 @@
       stop() { if (end === null) end = now(); return this.read(); }
     };
   }
-  const api = { empty, dayOf, goal, key, stepStatus, streamStatus, today, addSet, removeSet, setDone, load, startOver, save, backup, restore, timer, DAYS_NEEDED };
+  const api = { empty, dayOf, goal, key, stepStatus, streamStatus, today, addSet, removeSet, setDone, load, startOver, raiseTargets, save, backup, restore, timer, DAYS_NEEDED };
   if (typeof module !== 'undefined') module.exports = api; else root.Core = api;
 })(this);

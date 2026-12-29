@@ -44,6 +44,13 @@ for sid in order:
         if 'in each shape' in p['target_text']:t['sets']=2 # one hold for each shape
         if not t.get('seconds' if t.get('type')=='hold' else 'reps'):warn.append(f"{sid}/{p['id']}: target has no amount")
     s['cover']=thumb(sid,s.get('cover')) or s['steps'][-1]['thumb'];s.pop('sources',None);S.append(s)
+# saved progress hangs off step ids, so one that was ever live has to still be here, in its stream or its retired list
+old=here+'/streams.js'
+if os.path.exists(old):
+    for a in json.JSONDecoder().raw_decode(open(old).read()[len('const STREAMS = '):])[0]:
+        n=next((s for s in S if s['id']==a['id']),None);have={p['id'] for p in n['steps']+n.get('retired',[])} if n else set()
+        gone=[p['id'] for p in a['steps']+a.get('retired',[]) if p['id'] not in have]
+        if gone:raise SystemExit(f"{a['id']}: live step ids missing: {', '.join(gone)}")
 js='const STREAMS = '+json.dumps(S,ensure_ascii=False,indent=1)+';\nconst IMAGES = '+json.dumps(imgs)+';\n'
 code=''.join(open(f'{here}/{f}').read() for f in('app.js','core.js','styles.css','index.html','sw.js','liquid.js','gate.js'))+hashlib.sha1(open(here+'/style/mist.webp','rb').read()).hexdigest()
 js+=f"const VERSION = '{hashlib.sha1((js+code).encode()).hexdigest()[:10]}';\n"

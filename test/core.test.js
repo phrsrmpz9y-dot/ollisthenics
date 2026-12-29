@@ -29,3 +29,9 @@ t('starting over happens once, keeps a copy and spares later sets', () => {
   C.startOver(m, 'x', D(3)); let s = C.load(m); a.deepEqual(s.log.map(e => e.n), [31]); a.deepEqual(s.manual, {}); a.deepEqual(JSON.parse(m.o['ollisthenics-before-x']), old);
   s = C.setDone(add(s, 1, 40, D(2)), S, S.steps[0], true); C.save(m, s); C.startOver(m, 'x', D(3)); a.deepEqual(C.load(m), s); });
 t('with no start step, nothing counts as done', () => { const F = { ...S, start_step: undefined }; a.equal(C.streamStatus(C.empty(), F).done, 0); a.equal(C.streamStatus(C.empty(), F).current, 0); });
+t('a raised target clears a hand tick once and keeps the sets', () => {
+  const up = n => [{ ...S, steps: S.steps.map((p, i) => i === 1 ? { ...p, target_changed: true, target: { ...p.target, seconds: n } } : p) }];
+  let s = C.setDone(C.setDone(add(C.empty(), 1, 30, D(1)), S, S.steps[1], true), S, S.steps[0], true);
+  s = C.raiseTargets(s, up(40)); a.equal(s.manual['h/b'], undefined); a.equal(s.manual['h/a'], true); a.equal(s.log.length, 1);
+  s = C.setDone(s, S, S.steps[1], true); a.equal(C.raiseTargets(s, up(40)), s); a.equal(C.raiseTargets(C.restore(C.backup(s)), up(40)).manual['h/b'], true);
+  a.equal(C.raiseTargets(s, up(50)).manual['h/b'], undefined); });
