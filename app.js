@@ -10,6 +10,7 @@
   const I = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
   const pic = (src, alt = '') => src ? `<img src="${esc(src)}" alt="${esc(alt)}">` : '';
   const amt = (n, hold) => hold ? `${n} sec` : `${n} ${n === 1 ? 'rep' : 'reps'}`;
+  const short = p => p.short_target || p.target_text.replace(/ seconds?/g, ' sec').replace(' in a session', '');
   const stream = id => STREAMS.find(s => s.id === id);
   const niceDay = d => { const [y, m, n] = d.split('-').map(Number), x = new Date(y, m - 1, n), t = C.dayOf(Date.now()), yd = new Date(); yd.setDate(yd.getDate() - 1);
     return d === t ? 'Today' : d === C.dayOf(yd.getTime()) ? 'Yesterday' : x.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); };
@@ -26,9 +27,9 @@
     const st = C.streamStatus(state, s);
     return `<a class="back" href="#/" aria-label="Back to streams">${I('back')}</a><div class="shead"><div><h1>${esc(s.name)}</h1><p>${esc(s.end_skill)}</p></div>${pic(s.cover)}</div>
     ${st.complete ? '<p class="finished"><b>You\'ve finished this stream.</b><br>Every step is ticked off. Keep any of them sharp whenever you like.</p>' : ''}
-    <ol>${s.steps.map((p, i) => { const x = st.steps[i], href = `#/s/${s.id}/${p.id}`;
-      if (i === st.current) return `<li><a class="step now" href="${href}" aria-current="step"><span class="dot">${i + 1}</span><span><span class="t">${esc(p.name)}</span><span class="g" style="display:block">${esc(p.target_text)}${x.hitDays.length ? `, hit on ${x.hitDays.length} of ${x.needed} days` : ''}</span></span>${pic(p.image)}</a></li>`;
-      return `<li><a class="step${x.done ? ' done' : ''}" href="${href}"><span class="dot">${x.done ? I('tick') : i + 1}</span><span class="t">${esc(p.name)}</span><span class="g">${esc(p.short_target || p.target_text)}</span></a></li>`; }).join('')}</ol>`;
+    ${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}<ol>${s.steps.map((p, i) => { const x = st.steps[i], href = `#/s/${s.id}/${p.id}`;
+      if (i === st.current) return `<li><a class="step now" href="${href}" aria-current="step"><span class="dot">${i + 1}</span><span><span class="t">${esc(p.name)}</span><span class="g" style="display:block">${esc(short(p))}${x.hitDays.length ? `, hit on ${x.hitDays.length} of ${x.needed} days` : ''}</span></span>${pic(p.thumb || p.image)}</a></li>`;
+      return `<li><a class="step${x.done ? ' done' : ''}" href="${href}"><span class="dot">${x.done ? I('tick') : i + 1}</span><span class="t">${esc(p.name)}</span><span class="g">${esc(short(p))}</span></a></li>`; }).join('')}</ol>`;
   }
   function stepView(s, i) {
     const p = s.steps[i], x = C.stepStatus(state, s, i), g = C.goal(p), td = C.today(state, s, i);
@@ -37,8 +38,8 @@
     return `<div class="hero"><a class="round" href="#/s/${s.id}" aria-label="Back to ${esc(s.name)}">${I('back')}</a><button class="round r" data-do="more" aria-label="More options">${I('more')}</button>
       <div class="stage">${fr.map((f, j) => `<img src="${esc(f.image)}" alt="${esc(f.alt || p.alt || '')}" class="${j ? '' : 'on'}"${j ? ' aria-hidden="true"' : ''}>`).join('')}</div>
       ${fr.length > 1 ? `<div class="poses" role="group" aria-label="Positions">${fr.map((f, j) => `<button data-pose="${j}" aria-pressed="${!j}">${esc(f.label || j + 1)}</button>`).join('')}</div>` : ''}</div>
-      <h1>${esc(p.name)}</h1><div class="goal"><b>${esc(p.target_text)}</b><span class="days" aria-label="${x.done ? 'Ticked off' : `Target hit on ${x.hitDays.length} of ${x.needed} days`}">${x.done ? `<span class="dot on">${I('tick')}</span>Ticked off` : Array.from({ length: x.needed }, (_, d) => `<span class="dot${d < x.hitDays.length ? ' on' : ''}">${d < x.hitDays.length ? I('tick') : ''}</span>`).join('') + `${x.hitDays.length} of ${x.needed} days`}</span></div>
-      <p class="meta">${[p.kit && p.kit.length ? 'You need: ' + p.kit.map(esc).join(', ') : '', x.best ? 'Best: ' + amt(x.best, g.hold) : ''].filter(Boolean).join('<br>')}</p>
+      <h1>${esc(p.name)}</h1><div class="goal"><b>${esc(short(p))}</b><span class="days" aria-label="${x.done ? 'Ticked off' : `Target hit on ${x.hitDays.length} of ${x.needed} days`}">${x.done ? `<span class="dot on">${I('tick')}</span>Ticked off` : Array.from({ length: x.needed }, (_, d) => `<span class="dot${d < x.hitDays.length ? ' on' : ''}">${d < x.hitDays.length ? I('tick') : ''}</span>`).join('') + `${x.hitDays.length} of ${x.needed} days`}</span></div>
+      ${p.why ? `<p class="why">${esc(p.why)}</p>` : ''}<p class="meta">${[p.muscles && p.muscles.length ? 'Works: ' + p.muscles.map(esc).join(', ') : '', p.kit && p.kit.length ? 'You need: ' + p.kit.map(esc).join(', ') : '', x.best ? 'Best: ' + amt(x.best, g.hold) : ''].filter(Boolean).join('<br>')}</p>
       ${td.sets.length ? `<section class="sec"><h2>Today</h2><div class="sets">${td.sets.map(e => `<button class="set${e.n >= g.amount ? ' hit' : ''}" data-set="${e.ts}" aria-label="${e.side ? (e.side === 'L' ? 'Left, ' : 'Right, ') : ''}${amt(e.n, g.hold)}, tap to remove">${e.n >= g.amount ? I('tick') : ''}${e.side ? e.side + ' ' : ''}${amt(e.n, g.hold)}</button>`).join('')}</div></section>` : ''}
       ${p.how && p.how.length ? `<section class="sec"><h2>How to do it</h2><ol class="lines n">${p.how.map(h => `<li>${esc(h)}</li>`).join('')}</ol></section>` : ''}
       ${p.cues && p.cues.length ? `<section class="sec"><h2>Think about</h2><ul class="lines">${p.cues.map(h => `<li>${esc(h)}</li>`).join('')}</ul></section>` : ''}

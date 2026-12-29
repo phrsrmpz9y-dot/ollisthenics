@@ -30,14 +30,14 @@ h2{font-size:20px;line-height:26px;font-weight:650;letter-spacing:-.3px}
 
 /* one stream */
 .back{display:flex;align-items:center;width:44px;height:44px;margin-left:-8px}.back svg{width:26px;height:26px;stroke-width:2.2}
-.shead{display:grid;grid-template-columns:1fr 92px;align-items:end;margin-bottom:14px}
+.shead{display:grid;grid-template-columns:1fr 110px;gap:14px;align-items:end;margin-bottom:14px}
 .shead p{margin-top:6px;color:var(--mute);font-size:16px}
-.shead img{max-height:150px;max-width:120px;margin:-54px 0 0 auto}
+.shead img{max-height:150px;max-width:110px;margin:-54px 0 0 auto}
 .step{display:grid;grid-template-columns:28px 1fr auto;gap:14px;align-items:center;min-height:52px;padding:6px 0}
 .step .t{font-size:17px;font-weight:500;letter-spacing:-.2px}
 .step .g{font-size:14px;color:var(--mute);text-align:right;max-width:130px}
 .step.done .t{color:var(--mute)}
-.dot{width:28px;height:28px;border-radius:14px;display:grid;place-items:center;font-size:13px;font-weight:600;border:1.5px solid var(--ring);color:var(--mute)}
+.dot{flex:none;width:28px;height:28px;border-radius:14px;display:grid;place-items:center;font-size:13px;font-weight:600;border:1.5px solid var(--ring);color:var(--mute)}
 .dot svg{width:16px;height:16px;stroke-width:3}
 .done .dot,.dot.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .step.now{grid-template-columns:28px 1fr 64px;background:var(--panel);border-radius:20px;padding:14px;margin:6px -14px}
@@ -98,3 +98,6 @@ h2{font-size:20px;line-height:26px;font-weight:650;letter-spacing:-.3px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--sb) + 100px);background:var(--ink);color:#fff;border-radius:22px;padding:12px 18px;font-size:16px;font-weight:500;z-index:30;width:max-content;max-width:calc(100vw - 40px);text-align:center}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .brand{display:flex;justify-content:space-between;align-items:center}
+.note{color:var(--mute);font-size:16px;margin:0 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+.why{margin:10px 0 8px}
+.shead img{object-fit:contain}
