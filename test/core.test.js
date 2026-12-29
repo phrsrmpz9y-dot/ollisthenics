@@ -24,3 +24,8 @@ t('unreadable data is kept, not lost', () => { const m = store({ ollisthenics: '
 t('timer follows the clock through a lock', () => { let n = 0; const x = C.timer({ ready: 5, target: 30, now: () => n });
   a.deepEqual([x.read().phase, x.read().left], ['ready', 5]); n = 5000; a.equal(x.read().phase, 'hold'); n = 34999; a.equal(x.read().hit, false); n = 47000; a.equal(x.read().hit, true); a.equal(x.stop().held, 42); n = 99000; a.equal(x.read().held, 42); });
 t('stopping early or skipping the countdown', () => { let n = 0; const x = C.timer({ ready: 5, now: () => n }); n = 2000; a.equal(x.stop().held, 0); n = 0; const y = C.timer({ ready: 5, now: () => n }); n = 1000; y.skipReady(); n = 4000; a.equal(y.read().held, 3); });
+t('starting over happens once, keeps a copy and spares later sets', () => {
+  const old = C.setDone(add(add(C.empty(), 1, 30, D(1)), 1, 31, D(5)), S, S.steps[0], true), m = store(); C.save(m, old);
+  C.startOver(m, 'x', D(3)); let s = C.load(m); a.deepEqual(s.log.map(e => e.n), [31]); a.deepEqual(s.manual, {}); a.deepEqual(JSON.parse(m.o['ollisthenics-before-x']), old);
+  s = C.setDone(add(s, 1, 40, D(2)), S, S.steps[0], true); C.save(m, s); C.startOver(m, 'x', D(3)); a.deepEqual(C.load(m), s); });
+t('with no start step, nothing counts as done', () => { const F = { ...S, start_step: undefined }; a.equal(C.streamStatus(C.empty(), F).done, 0); a.equal(C.streamStatus(C.empty(), F).current, 0); });

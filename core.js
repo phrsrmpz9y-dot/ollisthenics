@@ -64,6 +64,16 @@
     store.setItem(KEY + '-unreadable', raw); // keep it, never overwrite the only copy
     return empty();
   }
+  // Wipes progress from before `at`, once per id, and keeps a copy of what was there. Anything logged since stays.
+  function startOver(store, id, at) {
+    if (store.getItem(KEY + '-fresh') === id) return;
+    const s = load(store);
+    if (s.log.length || Object.keys(s.manual).length) {
+      store.setItem(KEY + '-before-' + id, JSON.stringify(s));
+      store.setItem(KEY, JSON.stringify({ ...s, log: s.log.filter(e => e.ts >= at), manual: {} }));
+    }
+    store.setItem(KEY + '-fresh', id);
+  }
   const save = (store, state) => store.setItem(KEY, JSON.stringify(state));
   const backup = state => JSON.stringify(state);
   function restore(text) { let s; try { s = JSON.parse(text); } catch (_) {} if (!valid(s)) throw new Error("That file isn't an Ollisthenics backup."); return s; }
@@ -82,6 +92,6 @@
       stop() { if (end === null) end = now(); return this.read(); }
     };
   }
-  const api = { empty, dayOf, goal, key, stepStatus, streamStatus, today, addSet, removeSet, setDone, load, save, backup, restore, timer, DAYS_NEEDED };
+  const api = { empty, dayOf, goal, key, stepStatus, streamStatus, today, addSet, removeSet, setDone, load, startOver, save, backup, restore, timer, DAYS_NEEDED };
   if (typeof module !== 'undefined') module.exports = api; else root.Core = api;
 })(this);

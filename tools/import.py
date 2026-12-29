@@ -29,7 +29,7 @@ def thumb(sid,ref):
 S=[]
 for sid in order:
     s=json.load(open(f'{src}/{sid}/stream.json'));ids=[p['id'] for p in s['steps']]
-    if isinstance(s.get('start_step'),str):s['start_step']=ids.index(s['start_step'])+1
+    s.pop('start_step',None) # Ollie starts every stream from step 1
     if len(set(ids))!=len(ids):warn.append(f'{sid}: repeated step ids')
     for p in s['steps']:
         p['thumb']=thumb(sid,p.get('image'));p['image']=take(sid,p.get('image'),box(sid,[p.get('image')]))

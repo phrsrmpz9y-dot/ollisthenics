@@ -56,6 +56,9 @@ function Drop(box, {full = false, cls = 'lqd'} = {}){ const el = document.create
       const p = spot(n); if (from) D.jump(from); const same = on === n && goal; on = n;
       if (!shown && !from || jump || calm()){ shown = true; goal = p; D.jump(p); el.classList.add('there'); return; } shown = true; el.classList.add('there'); if (same && !from && Object.keys(p).every(k => p[k] === goal[k])) return; goal = p;
       const e = D.edges, q = calmer(far), dx = p.l - e.l, dy = p.t - e.t; W.l = (dx < 0 ? FRONT : BACK)*q; W.r = (dx < 0 ? BACK : FRONT)*q; W.t = (dy < 0 ? FRONT : BACK)*q; W.b = (dy < 0 ? BACK : FRONT)*q; if (full) glide(p); else run(D); },
+    /* held part of the way between two places while a page is dragged: the edge in front runs ahead, so it stretches */
+    between(a, b, t){ if (!shown || !a.offsetWidth || !b.offsetWidth) return; const p = spot(a), q = spot(b), f = 1 - (1 - t)*(1 - t), k = t*t, right = q.l > p.l, m = (x, y, u) => x + (y - x)*u;
+      goal = null; D.jump({l:m(p.l, q.l, right ? k : f), r:m(p.r, q.r, right ? f : k), t:m(p.t, q.t, t), b:m(p.b, q.b, t)}); },
     settle(){ if (on && !shown && on.isConnected && on.offsetWidth){ D.to(on, {jump:true}); return; } if (on && on.isConnected && on.offsetWidth && shown){ const p = spot(on); if (goal && Object.keys(p).some(k => Math.abs(p[k] - goal[k]) > .5) && !(full && p.t === goal.t && p.b === goal.b)){ goal = p; D.jump(p); } } },
     step(dt){ if (!el.isConnected) return false; let busy = false; for (const k in E){ pull(E[k], goal[k], W[k], dt); if (!atRest(E[k], goal[k])) busy = true; } if (!busy) for (const k in E) E[k] = {x:goal[k], v:0, g:goal[k]}; draw(); return busy; }};
   if (window.ResizeObserver) new ResizeObserver(() => D.settle()).observe(box); return D; }
@@ -71,5 +74,7 @@ function look(){ timer = 0; const left = new Map(); for (const [b, o] of drops) 
 let timer = 0; const later = () => { if (!timer){ timer = 1; queueMicrotask(look); } };
 if (root) new MutationObserver(later).observe(root, {childList:true, subtree:true, attributes:true, attributeFilter:['class']});
 
-window.Liquid = {Drop, ease, calm};
+window.Liquid = {Drop, ease, calm, release:let_go,
+  between:(row, a, b, t) => { if (drops.get(row)) drops.get(row).d.between(a, b, t); },
+  rest:(row, on) => { if (drops.get(row)) drops.get(row).d.to(on); }};
 })();
