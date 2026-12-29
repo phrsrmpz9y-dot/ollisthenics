@@ -76,7 +76,7 @@
         const ms = (end === null ? now() : end) - t0, r = ready * 1000;
         if (ms < r) return { phase: end === null ? 'ready' : 'stopped', left: Math.ceil((r - ms) / 1000), held: 0, hit: false };
         const held = Math.floor((ms - r) / 1000);
-        return { phase: end === null ? 'hold' : 'stopped', left: Math.max(0, target - held), held, hit: target > 0 && held >= target };
+        return { phase: end === null ? 'hold' : 'stopped', left: Math.max(0, target - held), held, fill: target ? Math.min(1, (ms - r) / 1000 / target) : 0, hit: target > 0 && held >= target };
       },
       skipReady() { if (end === null && now() - t0 < ready * 1000) t0 = now() - ready * 1000; },
       stop() { if (end === null) end = now(); return this.read(); }

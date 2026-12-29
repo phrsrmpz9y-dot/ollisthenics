@@ -45,6 +45,6 @@ for sid in order:
         if not t.get('seconds' if t.get('type')=='hold' else 'reps'):warn.append(f"{sid}/{p['id']}: target has no amount")
     s['cover']=thumb(sid,s.get('cover')) or s['steps'][-1]['thumb'];s.pop('sources',None);S.append(s)
 js='const STREAMS = '+json.dumps(S,ensure_ascii=False,indent=1)+';\nconst IMAGES = '+json.dumps(imgs)+';\n'
-code=''.join(open(f'{here}/{f}').read() for f in('app.js','core.js','styles.css','index.html','sw.js'))
+code=''.join(open(f'{here}/{f}').read() for f in('app.js','core.js','styles.css','index.html','sw.js','liquid.js','gate.js'))+hashlib.sha1(open(here+'/style/mist.webp','rb').read()).hexdigest()
 js+=f"const VERSION = '{hashlib.sha1((js+code).encode()).hexdigest()[:10]}';\n"
 open(here+'/streams.js','w').write(js);print(len(S),'streams',sum(len(s['steps']) for s in S),'steps',len(imgs),'pictures');print('\n'.join(warn))
