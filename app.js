@@ -11,6 +11,7 @@
   const pic = (src, alt = '') => src ? `<img src="${esc(src)}" alt="${esc(alt)}">` : '';
   const amt = (n, hold) => hold ? `${n} sec` : `${n} ${n === 1 ? 'rep' : 'reps'}`;
   const short = p => p.short_target || p.target_text.replace(/ seconds?/g, ' sec').replace(' in a session', '');
+  const brief = p => short(p).replace(/, (floating|held|holding).*/, '').replace(/\b(calm|clean) /, '').replace(' tries', '');
   const stream = id => STREAMS.find(s => s.id === id);
   const niceDay = d => { const [y, m, n] = d.split('-').map(Number), x = new Date(y, m - 1, n), t = C.dayOf(Date.now()), yd = new Date(); yd.setDate(yd.getDate() - 1);
     return d === t ? 'Today' : d === C.dayOf(yd.getTime()) ? 'Yesterday' : x.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); };
@@ -29,7 +30,7 @@
     ${st.complete ? '<p class="finished"><b>You\'ve finished this stream.</b><br>Every step is ticked off. Keep any of them sharp whenever you like.</p>' : ''}
     ${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}<ol>${s.steps.map((p, i) => { const x = st.steps[i], href = `#/s/${s.id}/${p.id}`;
       if (i === st.current) return `<li><a class="step now" href="${href}" aria-current="step"><span class="dot">${i + 1}</span><span><span class="t">${esc(p.name)}</span><span class="g" style="display:block">${esc(short(p))}${x.hitDays.length ? `, hit on ${x.hitDays.length} of ${x.needed} days` : ''}</span></span>${pic(p.thumb || p.image)}</a></li>`;
-      return `<li><a class="step${x.done ? ' done' : ''}" href="${href}"><span class="dot">${x.done ? I('tick') : i + 1}</span><span class="t">${esc(p.name)}</span><span class="g">${esc(short(p))}</span></a></li>`; }).join('')}</ol>`;
+      return `<li><a class="step${x.done ? ' done' : ''}" href="${href}"><span class="dot">${x.done ? I('tick') : i + 1}</span><span class="t">${esc(p.name)}</span><span class="g">${esc(brief(p))}</span></a></li>`; }).join('')}</ol>`;
   }
   function stepView(s, i) {
     const p = s.steps[i], x = C.stepStatus(state, s, i), g = C.goal(p), td = C.today(state, s, i);
@@ -133,7 +134,7 @@
   }
   function result(n) {
     clearInterval(loop); run.mode = 'result'; run.n = n; ses.className = 'session';
-    ses.innerHTML = head(setNo()) + `<div class="mid"><p class="say">${run.g.hold ? 'How long did you hold it?' : 'How many did you do?'}</p><div class="adjust"><button class="pm" data-a="-" aria-label="One less">${I('minus')}</button><p class="big" aria-live="polite">${n}</p><button class="pm" data-a="+" aria-label="One more">${I('plus')}</button></div><p class="sub">${run.g.hold ? 'seconds. Take off the time it took to reach your phone.' : 'clean reps. Target ' + run.g.amount}</p>${run.g.hold ? '' : sides()}</div><button class="btn" data-a="save">Save set</button><button class="btn soft" data-a="again">Don't count it</button>`;
+    ses.innerHTML = head(setNo()) + `<div class="mid"><p class="say">${run.g.hold ? 'How long did you hold it?' : 'How many did you do?'}</p><div class="adjust"><button class="pm" data-a="-" aria-label="One less">${I('minus')}</button><p class="big" aria-live="polite">${n}</p><button class="pm" data-a="+" aria-label="One more">${I('plus')}</button></div><p class="sub">${run.g.hold ? 'seconds. Take off the time it took to reach your phone.' : 'clean reps. ' + esc(run.s.steps[run.i].target.note || 'Target ' + run.g.amount)}</p>${run.g.hold ? '' : sides()}</div><button class="btn" data-a="save">Save set</button><button class="btn soft" data-a="again">Don't count it</button>`;
     if (!run.g.hold) ses.querySelector('[data-a=again]').remove();
   }
   const askReps = () => result(run.g.amount);

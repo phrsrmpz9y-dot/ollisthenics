@@ -35,7 +35,7 @@ h2{font-size:20px;line-height:26px;font-weight:650;letter-spacing:-.3px}
 .shead img{max-height:150px;max-width:110px;margin:-54px 0 0 auto}
 .step{display:grid;grid-template-columns:28px 1fr auto;gap:14px;align-items:center;min-height:52px;padding:6px 0}
 .step .t{font-size:17px;font-weight:500;letter-spacing:-.2px}
-.step .g{font-size:14px;color:var(--mute);text-align:right;max-width:130px}
+.step .g{font-size:14px;color:var(--mute);text-align:right;max-width:150px}
 .step.done .t{color:var(--mute)}
 .dot{flex:none;width:28px;height:28px;border-radius:14px;display:grid;place-items:center;font-size:13px;font-weight:600;border:1.5px solid var(--ring);color:var(--mute)}
 .dot svg{width:16px;height:16px;stroke-width:3}
@@ -57,9 +57,9 @@ h2{font-size:20px;line-height:26px;font-weight:650;letter-spacing:-.3px}
 .poses{display:flex;gap:4px;background:#dfe4ec;border-radius:12px;padding:3px;margin-top:14px}
 .poses button{flex:1;min-height:44px;border-radius:10px;font-size:14px;line-height:17px;font-weight:500;padding:4px 6px}.poses [aria-pressed=true]{background:#fff;font-weight:600}
 .stepview h1{font-size:28px;line-height:33px;letter-spacing:-.7px}
-.goal{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0 4px}
-.goal b{font-size:20px;font-weight:600;letter-spacing:-.3px}
-.days{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:15px;white-space:nowrap}.days .dot{width:24px;height:24px}.days .dot svg{width:14px;height:14px}
+.goal{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:10px 0 4px}
+.goal b{flex:0 1 auto;font-size:20px;font-weight:600;letter-spacing:-.3px}
+.days{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:15px;white-space:nowrap;flex:none}.days .dot{width:24px;height:24px}.days .dot svg{width:14px;height:14px}
 .meta{color:var(--mute);font-size:15px}
 .sec{margin-top:26px}.sec h2{margin-bottom:4px}
 .lines li{padding:12px 0;border-bottom:1px solid var(--line)}

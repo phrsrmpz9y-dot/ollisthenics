@@ -4,15 +4,19 @@ from PIL import Image
 src=sys.argv[1];order=sys.argv[2:] or sorted(d for d in os.listdir(src) if os.path.exists(f'{src}/{d}/stream.json'))
 here=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));out=here+'/img'
 shutil.rmtree(out,ignore_errors=True);os.makedirs(out);imgs=[];warn=[]
-def take(sid,ref):
+def box(sid,refs):
+    # one crop for a whole sequence, so the figure doesn't jump between positions
+    B=[Image.open(f'{src}/{sid}/{r}').convert('RGBA').getchannel('A').point(lambda v:255 if v>14 else 0).getbbox() for r in refs if r and os.path.isfile(f'{src}/{sid}/{r}')]
+    return (min(b[0] for b in B),min(b[1] for b in B),max(b[2] for b in B),max(b[3] for b in B)) if B else None
+def take(sid,ref,b=None):
     if not ref:return None
     p=next((q for q in(f'{src}/{sid}/{ref}',f'{src}/{ref}',ref) if os.path.isfile(q)),None)
     if not p:warn.append(f'{sid}: missing picture {ref}');return None
     im=Image.open(p)
     if im.mode!='RGBA' or im.getchannel('A').getextrema()[0]>0:warn.append(f'{sid}: {ref} has a solid background')
-    name=f"img/{sid}-{os.path.splitext(os.path.basename(ref))[0]}-{hashlib.sha1(open(p,'rb').read()).hexdigest()[:6]}.webp"
+    name=f"img/{sid}-{'' if b is None else str(abs(hash(b))%997)+'-'}{os.path.splitext(os.path.basename(ref))[0]}-{hashlib.sha1(open(p,'rb').read()).hexdigest()[:6]}.webp"
     if name not in imgs:
-        im.save(f'{here}/{name}',quality=88) if not p.endswith('.webp') else shutil.copy(p,f'{here}/{name}');imgs.append(name)
+        (im.crop(b) if b else im).save(f'{here}/{name}',quality=90);imgs.append(name)
     return name
 def thumb(sid,ref):
     # list pictures: the same drawing trimmed to the figure, and small
@@ -25,14 +29,19 @@ def thumb(sid,ref):
 S=[]
 for sid in order:
     s=json.load(open(f'{src}/{sid}/stream.json'));ids=[p['id'] for p in s['steps']]
+    if isinstance(s.get('start_step'),str):s['start_step']=ids.index(s['start_step'])+1
     if len(set(ids))!=len(ids):warn.append(f'{sid}: repeated step ids')
     for p in s['steps']:
-        p['thumb']=thumb(sid,p.get('image'));p['image']=take(sid,p.get('image'))
-        for f in p.get('frames') or []:f['image']=take(sid,f['image'])
-        if p.get('mistake_image'):p['mistake_image']=take(sid,p['mistake_image'])
+        p['thumb']=thumb(sid,p.get('image'));p['image']=take(sid,p.get('image'),box(sid,[p.get('image')]))
+        fb=box(sid,[f['image'] for f in p.get('frames') or []])
+        for f in p.get('frames') or []:
+            # the main drawing can also be a frame, so frames get their own file
+            r=f['image'];f['image']=take(sid,r,fb)
+        if p.get('mistake_image'):p['mistake_image']=take(sid,p['mistake_image'],box(sid,[p['mistake_image']]))
         for k in('name','target','target_text'):
             if not p.get(k):warn.append(f"{sid}/{p['id']}: no {k}")
         t=p['target']
+        if 'in each shape' in p['target_text']:t['sets']=2 # one hold for each shape
         if not t.get('seconds' if t.get('type')=='hold' else 'reps'):warn.append(f"{sid}/{p['id']}: target has no amount")
     s['cover']=thumb(sid,s.get('cover')) or s['steps'][-1]['thumb'];s.pop('sources',None);S.append(s)
 js='const STREAMS = '+json.dumps(S,ensure_ascii=False,indent=1)+';\nconst IMAGES = '+json.dumps(imgs)+';\n'
