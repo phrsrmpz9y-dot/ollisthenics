@@ -72,11 +72,10 @@ h2{font-size:18.5px;line-height:24px;font-weight:650;letter-spacing:-.02em}
 .seg button{flex:1;min-height:42px;border-radius:21px;font-size:14px;line-height:16px;padding:3px 6px}
 .title{padding:15px 10px 10px}.title .in{padding:0 10px}.title .why{margin-top:7px}
 .goal{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;margin-top:12px}
-.goal b{font-size:19px;font-weight:650;letter-spacing:-.02em}.days{display:flex;align-items:center;gap:6px;font-size:14.5px;color:var(--mute);white-space:nowrap}.days .seal{width:24px;height:24px}.days .seal svg{width:14px;height:14px}
+.goal div>span{display:block;font-size:13.5px;color:var(--mute)}.tip{margin-top:6px;color:var(--mute);font-size:15px}.goal b{display:block;font-size:23px;line-height:28px;font-weight:650;letter-spacing:-.02em}.days{display:flex;align-items:center;gap:6px;font-size:14.5px;color:var(--mute);white-space:nowrap}.days .seal{width:24px;height:24px}.days .seal svg{width:14px;height:14px}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.facts div{padding:10px 14px}.facts span{display:block;font-size:13.5px;color:var(--mute)}.facts b{font-weight:600;font-size:15.5px}.facts .w{grid-column:1/-1}
 .nl{counter-reset:n}.nl li{counter-increment:n;display:grid;grid-template-columns:20px 1fr;gap:6px}.nl li::before{content:counter(n);color:var(--blue);font-weight:650}
 .bad{display:grid;gap:14px;align-items:center}.bad.pic{grid-template-columns:96px 1fr}.bad img{max-width:96px;max-height:140px;margin:auto}
-.sets{display:flex;flex-wrap:wrap;gap:6px}.set{min-height:44px;padding:0 15px;border-radius:22px;background:var(--piece);box-shadow:var(--edge2);font-weight:600;display:flex;align-items:center;gap:6px}.set.hit{color:var(--blue)}.set svg{width:16px;height:16px;stroke-width:2.8}
 .btn{width:100%;min-height:56px;border-radius:28px;color:#fff;background:var(--fill);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 12px rgba(255,255,255,.14),0 16px 30px -14px rgba(29,86,207,.75);font-size:18px;font-weight:650;letter-spacing:-.015em;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 20px}
 .btn svg{width:22px;height:22px}.btn.soft{color:var(--ink);background:var(--pick);box-shadow:var(--edge),0 12px 24px -16px rgba(28,38,58,.6)}.btn+.btn{margin-top:10px}
 
@@ -90,40 +89,18 @@ h2{font-size:18.5px;line-height:24px;font-weight:650;letter-spacing:-.02em}
 .liq{position:relative}.liq>button{position:relative;z-index:1}.seg .on{font-weight:650}
 .lq-at{position:relative}.lq{position:absolute;inset:0;z-index:2;border-radius:inherit;overflow:hidden;pointer-events:none;mix-blend-mode:overlay}.lq i{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.7),rgba(255,255,255,.4) 45%,rgba(255,255,255,0))}
 
-/* doing a set: a glass vessel that fills as you hold */
-.session{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;padding:calc(var(--st) + 10px) 14px calc(max(var(--sb),12px) + 4px);text-align:center}
-.session::before{content:"";position:absolute;inset:0 0 -140px;z-index:-1;background:var(--back)}
-.session header{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;font-size:17px;font-weight:600}.session header i{width:44px}
-.mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
-.say{font-size:23px;font-weight:650;letter-spacing:-.03em}.sub{font-size:16.5px;color:var(--mute);max-width:320px}
-.vessel{position:relative;width:min(78vw,46vh,330px);aspect-ratio:1;border-radius:50%;background:var(--card);box-shadow:var(--drop),0 40px 70px -40px rgba(28,38,58,.7);display:grid;place-items:center;isolation:isolate}
-.liquid{position:absolute;inset:7px;border-radius:50%;overflow:hidden;z-index:-1;clip-path:circle(50%)}
-.tide{position:absolute;inset:0;transform:translate3d(0,104%,0)}
-.tide b,.tide b::after{position:absolute;left:-55%;width:210%;aspect-ratio:1;border-radius:42%;content:"";background:var(--blue)}
-.tide b{top:0;background:linear-gradient(180deg,#5f93f2,#1d56cf 46%);animation:turn 7s linear infinite}.tide i{position:absolute;left:-55%;top:-3%;width:210%;aspect-ratio:1;border-radius:40%;background:rgba(76,130,234,.42);animation:turn 10s linear infinite reverse}.tide b::after{display:none}
-@keyframes turn{to{rotate:1turn}}
-.big{position:relative;font-size:min(34vw,140px);line-height:1;font-weight:650;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
-/* the number is dark in the air and white under the surface: a white copy sits inside the liquid's shape */
-.big.wet{position:absolute;inset:0;display:grid;place-items:center;color:#fff}
-.wetbox{position:absolute;inset:0;border-radius:50%;overflow:hidden;clip-path:inset(100% 0 0 0)}
-.vessel.clock .big{font-size:min(25vw,100px)}
-.ripple{position:absolute;inset:0;border-radius:50%;border:2px solid var(--blue);opacity:0;pointer-events:none}.hit .ripple{animation:ripple 1.5s var(--glide) 2}.hit .ripple+.ripple{animation-delay:.28s}
-@keyframes ripple{from{opacity:.75;transform:none}to{opacity:0;transform:scale(1.42)}}
-.stopall{position:absolute;inset:0;width:100%;z-index:1}
-.adjust{display:flex;align-items:center;justify-content:center;gap:16px}.adjust .big{min-width:1.5ch;font-size:min(33vw,132px)}
-.pm{width:66px;height:66px;border-radius:33px;background:var(--pick);box-shadow:var(--edge),0 12px 24px -14px rgba(28,38,58,.6);display:grid;place-items:center;flex:none}
-.session .seg{width:240px;margin-top:4px}
-.stamp{width:104px;height:104px;border-radius:52px;animation:stamp .8s var(--glide) backwards}.stamp svg{width:52px;height:52px;stroke-width:2.4}
 @keyframes stamp{from{transform:scale(1.5);opacity:0}}
 .draw svg :is(path,circle),.redraw :is(path,circle){stroke-dasharray:1;animation:draw .62s var(--glide) .2s backwards}@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .redraw{animation:dip .7s var(--glide)}@keyframes dip{0%{transform:none;opacity:1}24%{transform:scale(.8);opacity:.25}}
-.ses-in>*{animation:rise .56s var(--glide) backwards}
-.ses-in.after>*{animation-delay:.12s}@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
 
-.session.in{animation:fade .3s ease backwards}
-.ses-in>.ghost{animation:none}.ghost{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;padding:inherit;pointer-events:none}
 .tickin{animation:stamp .6s var(--glide) backwards}
 .toast.bye{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s var(--glide)}
+
+/* completing */
+.rows li{position:relative}.check{position:absolute;inset:0 auto 0 0;width:54px;z-index:1}
+.btn.did{animation:none}.btn.did svg{width:26px;height:26px;stroke-width:2.6}.btn.soft svg{color:var(--blue);stroke-width:2.6}.btn.soft span{color:var(--blue);margin-left:6px}
+.toast button{color:var(--blue);font-weight:650;padding:12px 18px;margin:-12px -18px -12px 0}
 
 /* progress */
 .week{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;padding:4px 10px 8px}.week div{display:grid;gap:5px}.week i{aspect-ratio:1;border-radius:5px;background:rgba(28,38,58,.1)}.week i.on{background:var(--fill);animation:cell .5s var(--glide) .15s backwards}@keyframes cell{from{scale:.2;opacity:0}}.still .week i.on{animation:none}.week i.off{visibility:hidden}

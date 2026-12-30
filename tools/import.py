@@ -1,5 +1,5 @@
 """Builds streams.js and img/ from the shared content folder. python tools/import.py /mnt/project-files/streams [id id ...]"""
-import sys,os,json,hashlib,shutil
+import re,sys,os,json,hashlib,shutil
 from PIL import Image
 src=sys.argv[1];order=sys.argv[2:] or sorted(d for d in os.listdir(src) if os.path.exists(f'{src}/{d}/stream.json'))
 here=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));out=here+'/img'
@@ -41,6 +41,8 @@ for sid in order:
         for k in('name','target','target_text'):
             if not p.get(k):warn.append(f"{sid}/{p['id']}: no {k}")
         t=p['target']
+        w=lambda v:set(re.findall(r'[a-z0-9]+',(v or '').lower()))
+        if not t.get('note') or len(w(t['note'])&w(p['target_text']))/len(w(t['note']))>.5:t.pop('note',None) # it only repeats the target
         if 'in each shape' in p['target_text']:t['sets']=2 # one hold for each shape
         if not t.get('seconds' if t.get('type')=='hold' else 'reps'):warn.append(f"{sid}/{p['id']}: target has no amount")
     s['cover']=thumb(sid,s.get('cover')) or s['steps'][-1]['thumb'];s.pop('sources',None);S.append(s)
