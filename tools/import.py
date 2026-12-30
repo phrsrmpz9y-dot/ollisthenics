@@ -54,6 +54,13 @@ if os.path.exists(old):
         gone=[p['id'] for p in a['steps']+a.get('retired',[]) if p['id'] not in have]
         if gone:raise SystemExit(f"{a['id']}: live step ids missing: {', '.join(gone)}")
 js='const STREAMS = '+json.dumps(S,ensure_ascii=False,indent=1)+';\nconst IMAGES = '+json.dumps(imgs)+';\n'
-code=''.join(open(f'{here}/{f}').read() for f in('app.js','core.js','styles.css','index.html','sw.js','liquid.js','gate.js'))+hashlib.sha1(open(here+'/style/mist.webp','rb').read()).hexdigest()
-js+=f"const VERSION = '{hashlib.sha1((js+code).encode()).hexdigest()[:10]}';\n"
+# every file carries the version, so old and new can't be mixed; the app checks each against its fingerprint
+read=lambda f:open(f'{here}/{f}','rb').read()
+def stamp(v):
+    for f,a,b in(('index.html',r'((?:src|href)="[\w-]+\.(?:js|css))(?:\?v=\w*)?"',rf'\1?v={v}"'),('sw.js',r"const V = '\w*'",f"const V = '{v}'")):
+        t=read(f).decode();n=re.sub(a,b,t);open(f'{here}/{f}','w').write(n)
+stamp('')
+code=['app.js','core.js','styles.css','liquid.js','gate.js','style/satoshi.woff2','style/mist.webp','manifest.webmanifest','icons/apple-touch-icon.png','icons/icon-192.png','icons/mark.svg']
+v=hashlib.sha1(js.encode()+b''.join(read(f) for f in code+['index.html','sw.js'])).hexdigest()[:10];stamp(v)
+js+='const FILES = '+json.dumps({f:hashlib.sha256(read(f)).hexdigest()[:20] for f in code+['index.html']})+f";\nconst VERSION = '{v}';\n"
 open(here+'/streams.js','w').write(js);print(len(S),'streams',sum(len(s['steps']) for s in S),'steps',len(imgs),'pictures');print('\n'.join(warn))

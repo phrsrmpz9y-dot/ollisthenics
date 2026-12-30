@@ -214,5 +214,12 @@
 
   render();
   navigator.storage?.persist?.().catch(() => {});
-  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) { navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.serviceWorker.ready.then(r => r.active?.postMessage('fill')); }
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    const sw = navigator.serviceWorker; let touched = false, fresh = false;
+    sw.register('sw.js', { updateViaCache: 'none' }).catch(() => {}); sw.ready.then(r => r.active?.postMessage('fill'));
+    // a new version is in: show it straight away if nobody has touched the page yet, or else the next time the app is put away
+    if (sw.controller) sw.addEventListener('controllerchange', () => { fresh = true; if (!touched) location.reload(); });
+    addEventListener('pointerdown', () => { touched = true; }, { passive: true, capture: true });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { if (fresh) location.reload(); } else { touched = false; sw.getRegistration().then(r => r?.update()).catch(() => {}); } });
+  }
 })();
