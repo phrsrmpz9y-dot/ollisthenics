@@ -1,5 +1,5 @@
 /* Opens offline, for gyms with no signal. A version is only ever used whole: every file is fetched and checked against its fingerprint first, and until they all match the last version stays. */
-const V = '409ea64a40'; // filled in by tools/import.py
+const V = '7d3e039187'; // filled in by tools/import.py
 importScripts('streams.js?v=' + V);
 if (VERSION !== V) throw new Error('part of an update'); // the site is half way through changing: try again next time
 const CACHE = 'ollisthenics-' + V;

@@ -37,7 +37,7 @@
   }
   function streamView(s) {
     const st = C.streamStatus(state, s), groups = [];
-    s.steps.forEach((p, i) => { const name = p.group || 'Steps', last = groups[groups.length - 1]; if (last && last[0] === name) last[1].push(i); else groups.push([name, [i]]); });
+    s.steps.forEach((p, i) => { const name = p.group || (s.daily ? 'Moves' : 'Steps'), last = groups[groups.length - 1]; if (last && last[0] === name) last[1].push(i); else groups.push([name, [i]]); });
     const row = i => { const p = s.steps[i], on = st.steps[i], href = `#/s/${s.id}/${p.id}`, now = i === st.current;
       return `<li><a class="piece step${on ? ' done' : now ? ' now' : ''}" href="${href}"${now ? ` data-row="${p.id}" aria-current="step"` : ''}>${seal(on, i + 1)}${now ? `<span><span class="t">${esc(p.name)}</span><span class="g">${esc(short(p))}</span></span>${pic(p.thumb || p.image)}` : `<span class="t">${esc(p.name)}</span><span class="g">${esc(brief(p))}</span>`}</a><button class="check" data-tick="${i}" aria-pressed="${on}" aria-label="${esc(p.name)} completed"></button></li>`; };
     return `<header class="card head"><a class="round" href="#/" aria-label="Back to streams">${I('back')}</a><div class="shead"><div><h1>${esc(s.name)}</h1><p>${s.daily ? `About ${s.minutes} minutes, before every session` : esc(s.end_skill)}</p></div>${pic(s.cover)}</div>${line(st.done, st.total)}</header>
