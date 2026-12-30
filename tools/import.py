@@ -26,13 +26,16 @@ def thumb(sid,ref):
     name=f"img/t-{sid}-{os.path.splitext(os.path.basename(ref))[0]}-{hashlib.sha1(open(p,'rb').read()).hexdigest()[:6]}.webp"
     if name not in imgs:im.save(f'{here}/{name}',quality=86);imgs.append(name)
     return name
-S=[]
-for sid in order:
-    s=json.load(open(f'{src}/{sid}/stream.json'));ids=[p['id'] for p in s['steps']]
+# these are drawn as close-ups of the hand, so the whole body goes first to show how to kneel
+CLOSE={'palm-rocks','fingers-back-rocks','back-of-hand-rocks','palm-lifts'}
+def build(sid,s):
+    ids=[p['id'] for p in s['steps']]
     s.pop('start_step',None) # Ollie starts every stream from step 1
     if len(set(ids))!=len(ids):warn.append(f'{sid}: repeated step ids')
     for p in s['steps']:
+        whole=p.get('image')
         p['thumb']=thumb(sid,p.get('image'));p['image']=take(sid,p.get('image'),box(sid,[p.get('image')]))
+        if p['id'] in CLOSE:p['frames']=[{'image':whole,'label':'Position','alt':p.get('alt')}]+p['frames']
         fb=box(sid,[f['image'] for f in p.get('frames') or []])
         for f in p.get('frames') or []:
             # the main drawing can also be a frame, so frames get their own file
@@ -42,10 +45,13 @@ for sid in order:
             if not p.get(k):warn.append(f"{sid}/{p['id']}: no {k}")
         t=p['target']
         w=lambda v:set(re.findall(r'[a-z0-9]+',(v or '').lower()))
-        if not t.get('note') or len(w(t['note'])&w(p['target_text']))/len(w(t['note']))>.5:t.pop('note',None) # it only repeats the target
+        if not t.get('note') or len(w(t['note'])&w(p['target_text']))/len(w(t['note']))>=.5:t.pop('note',None) # it only repeats the target
         if 'in each shape' in p['target_text']:t['sets']=2 # one hold for each shape
         if not t.get('seconds' if t.get('type')=='hold' else 'reps'):warn.append(f"{sid}/{p['id']}: target has no amount")
-    s['cover']=thumb(sid,s.get('cover')) or s['steps'][-1]['thumb'];s.pop('sources',None);S.append(s)
+    s['cover']=thumb(sid,s.get('cover')) or s['steps'][-1]['thumb'];s.pop('sources',None);return s
+S=[build(sid,json.load(open(f'{src}/{sid}/stream.json'))) for sid in order]
+# the warm-up sits beside the streams folder and is ticked off afresh each day
+src=os.path.dirname(src.rstrip('/'));W=json.load(open(src+'/warm-up/warm-up.json'));W['steps']=W.pop('moves');W['daily']=True;W=build('warm-up',W)
 # saved progress hangs off step ids, so one that was ever live has to still be here, in its stream or its retired list
 old=here+'/streams.js'
 if os.path.exists(old):
@@ -53,7 +59,7 @@ if os.path.exists(old):
         n=next((s for s in S if s['id']==a['id']),None);have={p['id'] for p in n['steps']+n.get('retired',[])} if n else set()
         gone=[p['id'] for p in a['steps']+a.get('retired',[]) if p['id'] not in have]
         if gone:raise SystemExit(f"{a['id']}: live step ids missing: {', '.join(gone)}")
-js='const STREAMS = '+json.dumps(S,ensure_ascii=False,indent=1)+';\nconst IMAGES = '+json.dumps(imgs)+';\n'
+js='const STREAMS = '+json.dumps(S,ensure_ascii=False,indent=1)+';\nconst WARMUP = '+json.dumps(W,ensure_ascii=False,indent=1)+';\nconst IMAGES = '+json.dumps(imgs)+';\n'
 # every file carries the version, so old and new can't be mixed; the app checks each against its fingerprint
 read=lambda f:open(f'{here}/{f}','rb').read()
 def stamp(v):

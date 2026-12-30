@@ -11,9 +11,9 @@
   const P = { streams: '<path d="M5 19V9M12 19V5M19 19v-7"/>', chart: '<path d="M4 17l5-6 4 3 7-8"/>', back: '<path d="M15 5l-7 7 7 7"/>', tick: '<path d="M5 12.5l4.5 4.5L19 7.5"/>' };
   const I = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${P[n].replace('<path ', '<path pathLength="1" ')}</svg>`;
   const pic = (src, alt = '') => src ? `<img src="${esc(src)}" alt="${esc(alt)}">` : '';
-  const short = p => p.short_target || p.target_text.replace(/ seconds?/g, ' sec').replace(' in a session', '');
+  const short = p => p.short_target || p.target_text.replace(/^\d+$/, '$& reps').replace(/ seconds?/g, ' sec').replace(' in a session', '');
   const brief = p => short(p).replace(/, (floating|held|holding).*/, '').replace(/\b(calm|clean) /, '').replace(' tries', '');
-  const stream = id => STREAMS.find(s => s.id === id);
+  const ALL = [WARMUP, ...STREAMS], stream = id => ALL.find(s => s.id === id);
   const niceDay = d => { const [y, m, n] = d.split('-').map(Number), x = new Date(y, m - 1, n), t = C.dayOf(Date.now()), yd = new Date(); yd.setDate(yd.getDate() - 1);
     return d === t ? 'Today' : d === C.dayOf(yd.getTime()) ? 'Yesterday' : x.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); };
   let tt; const hush = () => { const t = $('#toast'); clearTimeout(tt); t.classList.add('bye'); tt = setTimeout(() => { t.hidden = true; }, 300); };
@@ -25,18 +25,25 @@
   function home() {
     const all = STREAMS.map(s => C.streamStatus(state, s)), done = all.reduce((a, x) => a + x.done, 0), total = all.reduce((a, x) => a + x.total, 0);
     const now = new Date(), mon = C.dayOf(new Date(now.getFullYear(), now.getMonth(), now.getDate() - (now.getDay() + 6) % 7).getTime()), wk = STREAMS.flatMap(s => s.steps.map(p => C.key(s, p))).filter(k => state.manual[k] && state.at?.[k] && C.dayOf(state.at[k]) >= mon).length;
-    return `<header class="card mast"><div class="brand"><img src="icons/mark.svg" alt=""><h1>Ollisthenics</h1></div><div class="chips num"><span>${now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span><span>${done} of ${total} steps</span><span><i class="${wk ? 'on' : ''}"></i>${wk} this week</span></div></header>
+    return `<header class="card mast"><div class="brand"><img src="icons/mark.svg" alt=""><h1>Ollisthenics</h1></div><div class="chips num"><span>${now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span><span>${done} of ${total} steps</span><span><i class="${wk ? 'on' : ''}"></i>${wk} done this week</span></div></header>
+    ${warmCard()}
     <section class="card"><div class="chead"><h2>Streams</h2></div><div class="rows">${STREAMS.map((s, i) => {
       const st = all[i], cur = s.steps[st.current];
       return `<a class="piece stream" href="#/s/${s.id}" data-row="${s.id}"><div class="thumb">${pic(s.cover)}</div><div><div class="top"><b>${esc(s.name)}</b><span class="n num">${st.done} of ${st.total}</span></div><span class="cur">${st.complete ? 'Finished' : esc(cur.name)}</span>${line(st.done, st.total)}</div></a>`; }).join('')}</div></section>`;
   }
+  function warmCard() {
+    const s = WARMUP, st = C.streamStatus(state, s), say = st.complete ? 'Done for today' : st.done ? `Next: ${s.steps[st.current].name}` : `${s.steps.length} moves, about ${s.minutes} minutes`;
+    return `<section class="card solo"><a class="piece stream" href="#/s/${s.id}" data-row="${s.id}"><div class="thumb">${pic(s.cover)}</div><div><div class="top"><b>${esc(s.name)}</b>${st.complete ? seal(true) : `<span class="n num">${st.done} of ${st.total}</span>`}</div><span class="cur">${esc(say)}</span>${line(st.done, st.total)}</div></a></section>`;
+  }
   function streamView(s) {
-    const st = C.streamStatus(state, s);
-    return `<header class="card head"><a class="round" href="#/" aria-label="Back to streams">${I('back')}</a><div class="shead"><div><h1>${esc(s.name)}</h1><p>${esc(s.end_skill)}</p></div>${pic(s.cover)}</div>${line(st.done, st.total)}</header>
+    const st = C.streamStatus(state, s), groups = [];
+    s.steps.forEach((p, i) => { const name = p.group || 'Steps', last = groups[groups.length - 1]; if (last && last[0] === name) last[1].push(i); else groups.push([name, [i]]); });
+    const row = i => { const p = s.steps[i], on = st.steps[i], href = `#/s/${s.id}/${p.id}`, now = i === st.current;
+      return `<li><a class="piece step${on ? ' done' : now ? ' now' : ''}" href="${href}"${now ? ` data-row="${p.id}" aria-current="step"` : ''}>${seal(on, i + 1)}${now ? `<span><span class="t">${esc(p.name)}</span><span class="g">${esc(short(p))}</span></span>${pic(p.thumb || p.image)}` : `<span class="t">${esc(p.name)}</span><span class="g">${esc(brief(p))}</span>`}</a><button class="check" data-tick="${i}" aria-pressed="${on}" aria-label="${esc(p.name)} completed"></button></li>`; };
+    return `<header class="card head"><a class="round" href="#/" aria-label="Back to streams">${I('back')}</a><div class="shead"><div><h1>${esc(s.name)}</h1><p>${s.daily ? `About ${s.minutes} minutes, before every session` : esc(s.end_skill)}</p></div>${pic(s.cover)}</div>${line(st.done, st.total)}</header>
     ${s.note ? `<p class="piece note">${esc(s.note)}</p>` : ''}
-    ${st.complete ? '<p class="piece note"><b>You\'ve finished this stream.</b> Keep any of it sharp whenever you like.</p>' : ''}
-    <section class="card"><div class="chead"><h2>Steps</h2><span class="num">${st.done} of ${st.total}</span></div><ol class="rows">${s.steps.map((p, i) => { const on = st.steps[i], href = `#/s/${s.id}/${p.id}`, now = i === st.current;
-      return `<li><a class="piece step${on ? ' done' : now ? ' now' : ''}" href="${href}"${now ? ` data-row="${p.id}" aria-current="step"` : ''}>${seal(on, i + 1)}${now ? `<span><span class="t">${esc(p.name)}</span><span class="g">${esc(short(p))}</span></span>${pic(p.thumb || p.image)}` : `<span class="t">${esc(p.name)}</span><span class="g">${esc(brief(p))}</span>`}</a><button class="check" data-tick="${i}" aria-pressed="${on}" aria-label="${esc(p.name)} completed"></button></li>`; }).join('')}</ol></section>`;
+    ${st.complete ? `<p class="piece note">${s.daily ? '<b>You\'re warmed up.</b> This clears itself for tomorrow.' : '<b>You\'ve finished this stream.</b> Keep any of it sharp whenever you like.'}</p>` : ''}
+    ${groups.map(([name, g]) => `<section class="card"><div class="chead"><h2>${esc(name)}</h2><span class="num">${g.filter(i => st.steps[i]).length} of ${g.length}</span></div><ol class="rows">${g.map(row).join('')}</ol></section>`).join('')}`;
   }
   function stepView(s, i) {
     const p = s.steps[i], on = C.isDone(state, s, p), when = state.at?.[C.key(s, p)];
@@ -54,6 +61,7 @@
   }
   function progress() {
     const names = {}, by = {}, day = d => by[d] = by[d] || { done: [], sets: {} };
+    (state.warm || []).forEach(d => { day(d).warm = true; });
     STREAMS.forEach(s => { s.steps.forEach(p => { names[C.key(s, p)] = { s, p }; }); (s.retired || []).forEach(p => { names[C.key(s, p)] = { s, p, gone: true }; }); });
     Object.entries(state.at || {}).sort((a, b) => b[1] - a[1]).forEach(([k, ts]) => { if (state.manual[k] && names[k]) day(C.dayOf(ts)).done.push(k); });
     state.log.forEach(e => { if (names[e.k]) { const s = day(e.day).sets; (s[e.k] = s[e.k] || []).push(e.n); } });
@@ -62,7 +70,7 @@
     const now = new Date(), dow = (now.getDay() + 6) % 7, cells = [];
     for (let w = 11; w >= 0; w--) { let c = ''; for (let d = 0; d < 7; d++) { const x = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dow - w * 7 + d); c += `<i class="${x > now ? 'off' : by[C.dayOf(x.getTime())] ? 'on' : ''}"></i>`; } cells.push(`<div>${c}</div>`); }
     return `<section class="card"><div class="chead"><h2>Last 12 weeks</h2><span class="num">${total} completed</span></div><div class="week" aria-hidden="true">${cells.join('')}</div>${days.length ? '' : '<p class="pad">Each day you complete an exercise gets filled in here.</p>'}</section>
-    ${days.slice(0, 30).map(d => { const { done, sets } = by[d]; return `<section class="card"><div class="chead"><h2>${niceDay(d)}</h2></div><ul class="rows">${done.map(k => row(k, seal(true))).join('')}${Object.entries(sets).filter(([k]) => !done.includes(k)).map(([k, n]) => { const p = names[k].p; return row(k, `<span class="v num">${n.join(', ')} ${(p.target || p).type === 'hold' ? 'sec' : 'reps'}</span>`); }).join('')}</ul></section>`; }).join('')}
+    ${days.slice(0, 30).map(d => { const { done, sets, warm } = by[d]; return `<section class="card"><div class="chead"><h2>${niceDay(d)}</h2></div><ul class="rows">${done.map(k => row(k, seal(true))).join('')}${warm ? `<li><a class="piece log" href="#/s/${WARMUP.id}"><span>${esc(WARMUP.name)}</span>${seal(true)}</a></li>` : ''}${Object.entries(sets).filter(([k]) => !done.includes(k)).map(([k, n]) => { const p = names[k].p; return row(k, `<span class="v num">${n.join(', ')} ${(p.target || p).type === 'hold' ? 'sec' : 'reps'}</span>`); }).join('')}</ul></section>`; }).join('')}
     <section class="card"><div class="chead"><h2>Backup</h2></div><p class="pad">Your progress is saved on this phone only. Keep a copy somewhere safe now and then.</p><div class="rows"><button class="piece act" data-do="backup">Save a backup</button><button class="piece act" data-do="restore">Restore from a backup</button></div></section>`;
   }
 
@@ -97,12 +105,12 @@
     } else { scrollTo(0, at.i >= 0 ? 0 : scrolls[h] || 0); lastHash = h; warm(); }
   }
 
-  // ---- side to side. Streams sits beside Progress, each stream beside the next one, each step beside the next one. Off the front of a row is the way back.
+  // ---- side to side. Streams sits beside Progress, the warm-up beside the first stream, each stream beside the next one, each step beside the next one. Off the front of a row is the way back.
   const pages = $('#pages');
   function beside(dir) {
     const p = parse(lastHash);
     if (p.i >= 0) { const n = p.i + dir; return n < 0 ? `#/s/${p.s.id}` : p.s.steps[n] ? `#/s/${p.s.id}/${p.s.steps[n].id}` : null; }
-    if (p.s) { const n = STREAMS.indexOf(p.s) + dir; return n < 0 ? '#/' : STREAMS[n] ? `#/s/${STREAMS[n].id}` : null; }
+    if (p.s) { const n = ALL.indexOf(p.s) + dir; return n < 0 ? '#/' : ALL[n] ? `#/s/${ALL[n].id}` : null; }
     return p.h === '#/progress' ? (dir < 0 ? '#/' : null) : dir > 0 ? '#/progress' : null;
   }
   // have the pictures on both sides ready, so nothing pops in half way across
@@ -196,9 +204,9 @@
   function complete() {
     const { s, i } = at, p = s.steps[i], here = lastHash; commit(C.setDone(state, s, p, true)); render(true);
     const b = cta.querySelector('.btn'); b.className = 'btn did draw'; b.innerHTML = I('tick') + 'Completed'; b.inert = true;
-    const n = C.nextUp(state, s, i), next = n >= 0 ? `#/s/${s.id}/${s.steps[n].id}` : `#/s/${s.id}`;
+    const n = C.nextUp(state, s, i), next = n >= 0 ? `#/s/${s.id}/${s.steps[n].id}` : s.daily ? '#/' : `#/s/${s.id}`;
     const undo = () => { finish?.(); commit(C.setDone(state, s, p, false)); if (lastHash === next && n >= 0) slideTo(here, n > i ? -1 : 1); else render(true); };
-    toast(n >= 0 ? `${p.name} completed` : `${s.name} stream finished`, undo);
+    toast(n >= 0 ? `${p.name} completed` : s.daily ? 'Warm-up done' : `${s.name} stream finished`, undo);
     setTimeout(() => { if (lastHash !== here || !C.isDone(state, s, p)) return; if (drag?.on || finish) return bar(parse(here), true); if (n >= 0) slideTo(next, n > i ? 1 : -1); else up(next); }, Liquid.calm() ? 0 : 750);
   }
   function untick() { commit(C.setDone(state, at.s, at.s.steps[at.i], false)); render(true); hush(); }
@@ -213,6 +221,7 @@
   });
 
   render();
+  let shown = C.dayOf(Date.now()); document.addEventListener('visibilitychange', () => { const d = C.dayOf(Date.now()); if (!document.hidden && d !== shown) { shown = d; if (!sheet.open) render(true); } });
   navigator.storage?.persist?.().catch(() => {});
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     const sw = navigator.serviceWorker; let touched = false, fresh = false;

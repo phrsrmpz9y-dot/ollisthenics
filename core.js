@@ -26,9 +26,10 @@
     const half = g.sets / 2;
     return Math.min(half, good.filter(e => e.side === 'L').length) + Math.min(half, good.filter(e => e.side === 'R').length);
   }
-  const isDone = (state, stream, step) => state.manual[key(stream, step)] === true;
-  function streamStatus(state, stream) {
-    const steps = stream.steps.map(p => isDone(state, stream, p)), done = steps.filter(Boolean).length;
+  // a daily list, the warm-up, only counts what was ticked today, so it's clear again tomorrow
+  const isDone = (state, stream, step, now = Date.now()) => { const k = key(stream, step); return state.manual[k] === true && (!stream.daily || dayOf(state.at?.[k] || 0) === dayOf(now)); };
+  function streamStatus(state, stream, now) {
+    const steps = stream.steps.map(p => isDone(state, stream, p, now)), done = steps.filter(Boolean).length;
     return { steps, current: steps.indexOf(false), done, total: steps.length, complete: done === steps.length };
   }
   // where to go once step i is completed: the next one still to do, or back round to one that was skipped
@@ -39,7 +40,9 @@
   function setDone(state, stream, step, done, now = Date.now()) {
     const k = key(stream, step), manual = { ...state.manual, [k]: !!done }, at = { ...state.at };
     if (done) at[k] = now; else delete at[k];
-    return { ...state, manual, at };
+    const next = { ...state, manual, at }; if (!stream.daily) return next;
+    const today = dayOf(now), days = (state.warm || []).filter(d => d !== today); // the days it was done in full
+    return { ...next, warm: streamStatus(next, stream, now).complete ? [...days, today] : days };
   }
   // The first version logged sets. Anywhere those sets met the target in a day, the step counts as completed. Runs once.
   function simplify(state, streams) {

@@ -31,3 +31,8 @@ t('old logged sets carry over once', () => {
   const n = C.simplify(s, [S]); a.deepEqual(n.manual, { 'h/b': true }); a.equal(n.at['h/b'], D(1) + 2); a.equal(n.log.length, 6);
   const u = C.setDone(n, S, S.steps[1], false); a.equal(C.simplify(u, [S]), u);
   const kept = { ...old(), manual: { 'h/a': true } }; a.equal(C.isDone(C.simplify(kept, [S]), S, S.steps[0]), true); });
+t('the warm-up clears each day and remembers the days it was finished', () => {
+  const W = { ...S, id: 'w', daily: true }; let s = C.empty(); for (const p of S.steps) s = C.setDone(s, W, p, true, D(3));
+  a.equal(C.streamStatus(s, W, D(3, 23)).complete, true); a.deepEqual(s.warm, ['2026-12-03']); a.equal(C.streamStatus(s, W, D(4, 1)).done, 0);
+  s = C.setDone(s, W, S.steps[0], true, D(4)); a.equal(C.streamStatus(s, W, D(4)).done, 1); a.deepEqual(s.warm, ['2026-12-03']);
+  s = C.setDone(s, W, S.steps[0], false, D(3)); a.deepEqual(s.warm, []); });

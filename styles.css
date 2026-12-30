@@ -46,6 +46,8 @@ h2{font-size:18.5px;line-height:24px;font-weight:650;letter-spacing:-.02em}
 .stream .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.stream b{font-size:18px;font-weight:650;letter-spacing:-.02em}
 .stream .n{font-size:14px;color:var(--mute);white-space:nowrap}.stream .cur{display:block;font-size:15px;color:var(--mute);margin:1px 0 8px}
 
+.solo{padding:10px}.stream .top .seal{width:26px;height:26px;align-self:center}.stream .top .seal svg{width:15px;height:15px}
+
 /* one stream */
 .head{position:relative;padding:12px}
 .round{width:44px;height:44px;border-radius:22px;background:var(--pick);box-shadow:var(--edge),0 8px 18px -10px rgba(28,38,58,.55);display:grid;place-items:center}
