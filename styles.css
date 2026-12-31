@@ -67,7 +67,7 @@ h2{font-size:18.5px;line-height:24px;font-weight:650;letter-spacing:-.02em}
 
 /* one step */
 .stepview .head{padding:0 10px 10px}
-.stage{position:relative;height:min(45vh,390px);margin:0 6px}.stage img{position:absolute;inset:14px 0 12px;margin:auto;max-width:100%;max-height:calc(100% - 26px);transition:opacity .42s ease}
+.stage{position:relative;height:min(38vh,340px);margin:0 6px}.stage img{position:absolute;inset:14px 0 12px;margin:auto;max-width:100%;max-height:calc(100% - 26px);transition:opacity .42s ease}
 .stage img:not(.on){opacity:0}
 .stepview .round{position:absolute;top:12px;left:12px;z-index:3}.stepview .round.r{left:auto;right:12px}
 .seg{display:flex;padding:5px;border-radius:26px;background:rgba(28,38,58,.07);box-shadow:inset 0 1px 3px rgba(28,38,58,.14)}
@@ -98,6 +98,10 @@ h2{font-size:18.5px;line-height:24px;font-weight:650;letter-spacing:-.02em}
 
 .tickin{animation:stamp .6s var(--glide) backwards}
 .toast.bye{opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s var(--glide)}
+
+/* when to move on: the brightest thing on the page after the button */
+.pass{display:grid;grid-template-columns:26px 1fr;gap:12px;margin-top:12px;padding:13px 16px 14px 14px;background:var(--pick);box-shadow:var(--edge),0 14px 26px -16px rgba(28,38,58,.6)}
+.pass svg{width:26px;height:26px;color:var(--blue)}.pass h2{font-size:16.5px;color:var(--blue)}.pass p{margin-top:1px;font-size:16.5px;line-height:22px}
 
 /* completing */
 .rows li{position:relative}.check{position:absolute;inset:0 auto 0 0;width:54px;z-index:1}

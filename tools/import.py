@@ -44,6 +44,12 @@ def build(sid,s):
         for k in('name','target','target_text'):
             if not p.get(k):warn.append(f"{sid}/{p['id']}: no {k}")
         t=p['target']
+        if not s.get('daily'):
+            # the line that says when to move on has to carry the target's own numbers, so a changed target can't leave it behind
+            nums=re.findall(r'\d+',p.get('move_on') or '')
+            need=[t.get('seconds') if t.get('type')=='hold' else t.get('reps'),t.get('seconds'),t['sets'] if (t.get('sets') or 1)>1 else None]
+            lost=[n for n in need if n and str(n) not in nums]
+            if not nums or lost:raise SystemExit(f"{sid}/{p['id']}: move_on is missing or doesn't match the target {lost}")
         w=lambda v:set(re.findall(r'[a-z0-9]+',(v or '').lower()))
         if not t.get('note') or len(w(t['note'])&w(p['target_text']))/len(w(t['note']))>=.5:t.pop('note',None) # it only repeats the target
         if 'in each shape' in p['target_text']:t['sets']=2 # one hold for each shape

@@ -8,7 +8,7 @@
   { const s = C.upgrade(state, STREAMS); if (s !== state) { state = s; try { C.save(store, s); } catch (_) {} } }
   const commit = s => { state = s; try { C.save(store, s); } catch (_) { toast("Couldn't save. Your phone may be out of space."); } };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const P = { streams: '<path d="M5 19V9M12 19V5M19 19v-7"/>', chart: '<path d="M4 17l5-6 4 3 7-8"/>', back: '<path d="M15 5l-7 7 7 7"/>', tick: '<path d="M5 12.5l4.5 4.5L19 7.5"/>' };
+  const P = { streams: '<path d="M5 19V9M12 19V5M19 19v-7"/>', chart: '<path d="M4 17l5-6 4 3 7-8"/>', back: '<path d="M15 5l-7 7 7 7"/>', flag: '<path d="M6 21V4.5M6 5h11.5l-2.5 4 2.5 4H6"/>', tick: '<path d="M5 12.5l4.5 4.5L19 7.5"/>' };
   const I = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${P[n].replace('<path ', '<path pathLength="1" ')}</svg>`;
   const pic = (src, alt = '') => src ? `<img src="${esc(src)}" alt="${esc(alt)}">` : '';
   const short = p => p.short_target || p.target_text.replace(/^\d+$/, '$& reps').replace(/ seconds?/g, ' sec').replace(' in a session', '');
@@ -53,7 +53,7 @@
     return `<section class="card head"><a class="round" href="#/s/${s.id}" aria-label="Back to ${esc(s.name)}">${I('back')}</a>
       <div class="stage">${fr.map((f, j) => `<img src="${esc(f.image)}" alt="${esc(f.alt || p.alt || '')}" class="${j ? '' : 'on'}"${j ? ' aria-hidden="true"' : ''}>`).join('')}</div>
       ${fr.length > 1 ? `<div class="seg" role="group" aria-label="Positions">${fr.map((f, j) => `<button data-pose="${j}" class="${j ? '' : 'on'}" aria-pressed="${!j}">${esc(f.label || j + 1)}</button>`).join('')}</div>` : ''}</section>
-      <section class="card title"><div class="in"><h1>${esc(p.name)}</h1>${p.why ? `<p class="why">${esc(p.why)}</p>` : ''}<div class="goal"><div><span>Aim for</span><b>${esc(short(p))}</b></div>${on ? `<span class="days">${seal(true)}${when ? niceDay(C.dayOf(when)) : 'Completed'}</span>` : ''}</div>${p.target.note ? `<p class="tip">${esc(p.target.note)}</p>` : ''}</div>
+      <section class="card title"><div class="in"><h1>${esc(p.name)}</h1>${p.why ? `<p class="why">${esc(p.why)}</p>` : ''}<div class="goal"><div><span>${s.daily ? 'Aim for' : 'Practise'}</span><b>${esc(short(p))}</b></div>${on ? `<span class="days">${seal(true)}${when ? niceDay(C.dayOf(when)) : 'Completed'}</span>` : ''}</div>${p.target.note ? `<p class="tip">${esc(p.target.note)}</p>` : ''}</div>${p.move_on ? `<div class="piece pass">${I('flag')}<div><h2>${i === s.steps.length - 1 ? 'You\'ve got it when' : 'Move on when'}</h2><p>${esc(p.move_on)}</p></div></div>` : ''}
       ${facts.length ? `<div class="facts" style="margin-top:12px">${facts.map((f, j) => `<div class="piece${j === facts.length - 1 && facts.length % 2 ? ' w' : ''}"><span>${f[0]}</span><b>${esc(f[1])}</b></div>`).join('')}</div>` : ''}</section>
       ${p.how && p.how.length ? `<section class="card"><div class="chead"><h2>How to do it</h2></div><ol class="rows nl">${p.how.map(h => `<li class="piece">${esc(h)}</li>`).join('')}</ol></section>` : ''}
       ${p.cues && p.cues.length ? `<section class="card"><div class="chead"><h2>Think about</h2></div><ul class="rows">${p.cues.map(h => `<li class="piece">${esc(h)}</li>`).join('')}</ul></section>` : ''}
