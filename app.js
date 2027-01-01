@@ -13,7 +13,9 @@
   const pic = (src, alt = '') => src ? `<img src="${esc(src)}" alt="${esc(alt)}">` : '';
   const short = p => p.short_target || p.target_text.replace(/^\d+$/, '$& reps').replace(/ seconds?/g, ' sec').replace(' in a session', '');
   const brief = p => short(p).replace(/, (floating|held|holding).*/, '').replace(/\b(calm|clean) /, '').replace(' tries', '');
-  const ALL = [WARMUP, ...STREAMS], stream = id => ALL.find(s => s.id === id);
+  // Ollie's gym days. Just a grouping: any stream can be done on any day.
+  const DAYS = [['Chest day', ['planche', 'handstand-push-up']], ['Back day', ['front-lever', 'muscle-up']], ['Leg day', ['handstand', 'l-sit']]];
+  const ALL = [WARMUP, ...DAYS.flatMap(d => d[1]).map(id => STREAMS.find(s => s.id === id))], stream = id => ALL.find(s => s.id === id);
   const niceDay = d => { const [y, m, n] = d.split('-').map(Number), x = new Date(y, m - 1, n), t = C.dayOf(Date.now()), yd = new Date(); yd.setDate(yd.getDate() - 1);
     return d === t ? 'Today' : d === C.dayOf(yd.getTime()) ? 'Yesterday' : x.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); };
   let tt; const hush = () => { const t = $('#toast'); clearTimeout(tt); t.classList.add('bye'); tt = setTimeout(() => { t.hidden = true; }, 300); };
@@ -27,9 +29,9 @@
     const now = new Date(), mon = C.dayOf(new Date(now.getFullYear(), now.getMonth(), now.getDate() - (now.getDay() + 6) % 7).getTime()), wk = STREAMS.flatMap(s => s.steps.map(p => C.key(s, p))).filter(k => state.manual[k] && state.at?.[k] && C.dayOf(state.at[k]) >= mon).length;
     return `<header class="card mast"><div class="brand"><img src="icons/mark.svg" alt=""><h1>Ollisthenics</h1></div><div class="chips num"><span>${now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span><span>${done} of ${total} steps</span><span><i class="${wk ? 'on' : ''}"></i>${wk} done this week</span></div></header>
     ${warmCard()}
-    <section class="card"><div class="chead"><h2>Streams</h2></div><div class="rows">${STREAMS.map((s, i) => {
+    ${DAYS.map(([day, ids]) => `<section class="card"><div class="chead"><h2>${day}</h2></div><div class="rows">${ids.map(id => { const s = stream(id), i = STREAMS.indexOf(s);
       const st = all[i], cur = s.steps[st.current];
-      return `<a class="piece stream" href="#/s/${s.id}" data-row="${s.id}"><div class="thumb">${pic(s.cover)}</div><div><div class="top"><b>${esc(s.name)}</b><span class="n num">${st.done} of ${st.total}</span></div><span class="cur">${st.complete ? 'Finished' : esc(cur.name)}</span>${line(st.done, st.total)}</div></a>`; }).join('')}</div></section>`;
+      return `<a class="piece stream" href="#/s/${s.id}" data-row="${s.id}"><div class="thumb">${pic(s.cover)}</div><div><div class="top"><b>${esc(s.name)}</b><span class="n num">${st.done} of ${st.total}</span></div><span class="cur">${st.complete ? 'Finished' : esc(cur.name)}</span>${line(st.done, st.total)}</div></a>`; }).join('')}</div></section>`).join('')}`;
   }
   function warmCard() {
     const s = WARMUP, st = C.streamStatus(state, s), say = st.complete ? 'Done for today' : st.done ? `Next: ${s.steps[st.current].name}` : `${s.steps.length} moves, about ${s.minutes} minutes`;
@@ -56,6 +58,7 @@
       <section class="card title"><div class="in"><h1>${esc(p.name)}</h1>${p.why ? `<p class="why">${esc(p.why)}</p>` : ''}<div class="goal"><div><span>${s.daily ? 'Aim for' : 'Practise'}</span><b>${esc(short(p))}</b></div>${on ? `<span class="days">${seal(true)}${when ? niceDay(C.dayOf(when)) : 'Completed'}</span>` : ''}</div>${p.target.note ? `<p class="tip">${esc(p.target.note)}</p>` : ''}</div>${p.move_on ? `<div class="piece pass">${I('flag')}<div><h2>${i === s.steps.length - 1 ? 'You\'ve got it when' : 'Move on when'}</h2><p>${esc(p.move_on)}</p></div></div>` : ''}
       ${facts.length ? `<div class="facts" style="margin-top:12px">${facts.map((f, j) => `<div class="piece${j === facts.length - 1 && facts.length % 2 ? ' w' : ''}"><span>${f[0]}</span><b>${esc(f[1])}</b></div>`).join('')}</div>` : ''}</section>
       ${p.how && p.how.length ? `<section class="card"><div class="chead"><h2>How to do it</h2></div><ol class="rows nl">${p.how.map(h => `<li class="piece">${esc(h)}</li>`).join('')}</ol></section>` : ''}
+      ${p.easier && p.easier.length ? `<section class="card"><div class="chead"><h2>Too hard? Build up to it</h2></div><ol class="rows nl">${p.easier.map(h => `<li class="piece">${esc(h)}</li>`).join('')}</ol></section>` : ''}
       ${p.cues && p.cues.length ? `<section class="card"><div class="chead"><h2>Think about</h2></div><ul class="rows">${p.cues.map(h => `<li class="piece">${esc(h)}</li>`).join('')}</ul></section>` : ''}
       ${mt ? `<section class="card"><div class="chead"><h2>Common mistake</h2></div><div class="piece bad${p.mistake_image ? ' pic' : ''}">${p.mistake_image ? pic(p.mistake_image, p.mistake_alt) : ''}<p>${esc(mt)}</p></div></section>` : ''}`;
   }
