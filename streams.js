@@ -1575,11 +1575,119 @@ const STREAMS = [
    "weight belt"
   ],
   "tick_rule": "Hit the target on two different days.",
-  "note": "You can already do muscle-ups, so this starts by tidying them, then takes away the swing, then adds weight and a leg hold.",
+  "note": "You can get over the bar with a big leg kick. This builds the pull to do it without one, then takes away the swing, then adds weight and a leg hold.",
   "steps": [
    {
+    "id": "chest-to-bar",
+    "group": "Lose the kick",
+    "name": "Chest-to-bar pull-ups",
+    "target": {
+     "type": "reps",
+     "sets": 3,
+     "reps": 5,
+     "seconds": null,
+     "per_side": false
+    },
+    "target_text": "3 × 5",
+    "kit": [
+     "high bar"
+    ],
+    "why": "Pulling this high is what replaces the leg kick.",
+    "how": [
+     "Start from a still hang.",
+     "Pull hard and lean back slightly.",
+     "Touch the bar with your chest, then lower with control."
+    ],
+    "cues": [
+     "Chest touches, chin doesn’t count",
+     "Lean back as you pull",
+     "Elbows drive down and back",
+     "No kick"
+    ],
+    "mistake": "Reaching for the bar with your chin. Lead with your chest.",
+    "alt": "Pull-up leaning back slightly, chest touching the bar",
+    "image": "img/muscle-up-378-chest-to-bar-56cd28.webp",
+    "muscles": [
+     "biceps",
+     "lats",
+     "traps"
+    ],
+    "frames": [
+     {
+      "image": "img/muscle-up-395-chest-to-bar-1-1173ff.webp",
+      "label": "Start",
+      "alt": "Chest-to-bar pull-ups: start"
+     },
+     {
+      "image": "img/muscle-up-395-chest-to-bar-2-6ce01d.webp",
+      "label": "Top",
+      "alt": "Chest-to-bar pull-ups: top"
+     }
+    ],
+    "move_on": "You can do 3 sets of 5 from a still hang, chest touching the bar every time, with no kick.",
+    "n": 1,
+    "thumb": "img/t-muscle-up-chest-to-bar-56cd28.webp"
+   },
+   {
+    "id": "muscle-up-negative",
+    "group": "Lose the kick",
+    "name": "Slow muscle-up lowers",
+    "target": {
+     "type": "reps",
+     "sets": 3,
+     "reps": 3,
+     "seconds": null,
+     "per_side": false
+    },
+    "target_text": "3 × 3, taking 5 seconds down",
+    "kit": [
+     "high bar"
+    ],
+    "why": "Builds strength in the exact spot where muscle-ups get stuck.",
+    "how": [
+     "Get above the bar with straight arms. Kicking or jumping up is fine here.",
+     "Lower into a deep dip with the bar at your chest.",
+     "Let your elbows roll under slowly and lower to a hang."
+    ],
+    "cues": [
+     "Five seconds in total",
+     "Slowest through the turn",
+     "Bar close to your chest",
+     "Elbows move together"
+    ],
+    "mistake": "Dropping through the turn. If you can’t slow it down, do it with a band.",
+    "alt": "Lowering from above the bar, halfway down with the chest at the bar",
+    "image": "img/muscle-up-293-muscle-up-negative-7c1c00.webp",
+    "muscles": [
+     "chest",
+     "lats",
+     "shoulders",
+     "triceps"
+    ],
+    "frames": [
+     {
+      "image": "img/muscle-up-183-muscle-up-negative-1-a3d053.webp",
+      "label": "Top",
+      "alt": "Slow muscle-up lowers: top"
+     },
+     {
+      "image": "img/muscle-up-183-muscle-up-negative-2-b4d65c.webp",
+      "label": "Halfway",
+      "alt": "Slow muscle-up lowers: halfway"
+     },
+     {
+      "image": "img/muscle-up-183-muscle-up-negative-3-46ed62.webp",
+      "label": "Finish",
+      "alt": "Slow muscle-up lowers: finish"
+     }
+    ],
+    "move_on": "You can do 3 sets of 3, each taking 5 seconds down, without dropping through the turn.",
+    "n": 2,
+    "thumb": "img/t-muscle-up-muscle-up-negative-7c1c00.webp"
+   },
+   {
     "id": "muscle-up",
-    "group": "Clean it up",
+    "group": "Lose the kick",
     "name": "Even muscle-up",
     "target": {
      "type": "reps",
@@ -1593,7 +1701,7 @@ const STREAMS = [
     "kit": [
      "high bar"
     ],
-    "why": "What you can do now, but tidy and for more reps.",
+    "why": "Your muscle-up without the big leg kick. A small swing is still fine.",
     "how": [
      "Hang with your legs slightly in front.",
      "Pull high and close to the bar.",
@@ -1637,66 +1745,9 @@ const STREAMS = [
      }
     ],
     "target_changed": true,
-    "n": 1,
     "move_on": "You can do 5 in a row, with both elbows going over together and no knee kick.",
+    "n": 3,
     "thumb": "img/t-muscle-up-muscle-up-3490dd.webp"
-   },
-   {
-    "id": "muscle-up-negative",
-    "group": "Clean it up",
-    "name": "Slow muscle-up lowers",
-    "target": {
-     "type": "reps",
-     "sets": 3,
-     "reps": 3,
-     "seconds": null,
-     "per_side": false
-    },
-    "target_text": "3 × 3, taking 5 seconds down",
-    "kit": [
-     "high bar"
-    ],
-    "why": "Builds strength in the exact spot where muscle-ups get stuck.",
-    "how": [
-     "Start above the bar with straight arms.",
-     "Lower into a deep dip with the bar at your chest.",
-     "Let your elbows roll under slowly and lower to a hang."
-    ],
-    "cues": [
-     "Five seconds in total",
-     "Slowest through the turn",
-     "Bar close to your chest",
-     "Elbows move together"
-    ],
-    "mistake": "Dropping through the turn. If you can’t slow it down, do it with a band.",
-    "alt": "Lowering from above the bar, halfway down with the chest at the bar",
-    "image": "img/muscle-up-293-muscle-up-negative-7c1c00.webp",
-    "muscles": [
-     "chest",
-     "lats",
-     "shoulders",
-     "triceps"
-    ],
-    "frames": [
-     {
-      "image": "img/muscle-up-183-muscle-up-negative-1-a3d053.webp",
-      "label": "Top",
-      "alt": "Slow muscle-up lowers: top"
-     },
-     {
-      "image": "img/muscle-up-183-muscle-up-negative-2-b4d65c.webp",
-      "label": "Halfway",
-      "alt": "Slow muscle-up lowers: halfway"
-     },
-     {
-      "image": "img/muscle-up-183-muscle-up-negative-3-46ed62.webp",
-      "label": "Finish",
-      "alt": "Slow muscle-up lowers: finish"
-     }
-    ],
-    "n": 2,
-    "move_on": "You can do 3 sets of 3, each taking 5 seconds down, without dropping through the turn.",
-    "thumb": "img/t-muscle-up-muscle-up-negative-7c1c00.webp"
    },
    {
     "id": "false-grip-pull-up",
@@ -1746,8 +1797,8 @@ const STREAMS = [
       "alt": "False-grip pull-ups: top"
      }
     ],
-    "n": 3,
     "move_on": "You can do 3 sets of 5, chest near the bar, without your wrists slipping off the top.",
+    "n": 4,
     "thumb": "img/t-muscle-up-false-grip-pull-up-3007bb.webp"
    },
    {
@@ -1809,8 +1860,8 @@ const STREAMS = [
      }
     ],
     "target_changed": true,
-    "n": 4,
     "move_on": "You can do 5 in one set, each from a still hang, with no kick or swing.",
+    "n": 5,
     "thumb": "img/t-muscle-up-strict-muscle-up-44a56b.webp"
    },
    {
@@ -1842,7 +1893,8 @@ const STREAMS = [
     ],
     "mistake": "Legs dropping as you pull. End the set when they go below your hips.",
     "alt": "Pull-up with both straight legs held level in front",
-    "n": 5,
+    "move_on": "You can do 3 sets of 8, chin over the bar, with your legs level the whole time.",
+    "n": 6,
     "image": "img/muscle-up-9-l-sit-pull-up-a8aaa9.webp",
     "muscles": [
      "abs",
@@ -1863,7 +1915,6 @@ const STREAMS = [
       "alt": "L-sit pull-ups: top"
      }
     ],
-    "move_on": "You can do 3 sets of 8, chin over the bar, with your legs level the whole time.",
     "thumb": "img/t-muscle-up-l-sit-pull-up-a8aaa9.webp"
    },
    {
@@ -1895,7 +1946,8 @@ const STREAMS = [
     ],
     "mistake": "Bending the straight arm to help. Bring that hand in a little instead.",
     "alt": "Pull-up towards one hand with the other arm straight along the bar",
-    "n": 6,
+    "move_on": "You can do 3 sets of 4 each side, chin over your hand, with the other arm straight.",
+    "n": 7,
     "image": "img/muscle-up-614-archer-pull-up-46b124.webp",
     "muscles": [
      "biceps",
@@ -1914,7 +1966,6 @@ const STREAMS = [
       "alt": "Archer pull-ups: top"
      }
     ],
-    "move_on": "You can do 3 sets of 4 each side, chin over your hand, with the other arm straight.",
     "thumb": "img/t-muscle-up-archer-pull-up-46b124.webp"
    },
    {
@@ -1948,7 +1999,8 @@ const STREAMS = [
     ],
     "mistake": "Adding weight before your reps are even. If one elbow goes first, take weight off.",
     "alt": "Muscle-up at the turn with a weight plate hanging from a belt",
-    "n": 7,
+    "move_on": "You can do 3 sets of 3 with 10 kg, with both elbows going over together.",
+    "n": 8,
     "image": "img/muscle-up-548-weighted-muscle-up-6a7f72.webp",
     "muscles": [
      "chest",
@@ -1978,7 +2030,6 @@ const STREAMS = [
       "alt": "Weighted muscle-ups: top"
      }
     ],
-    "move_on": "You can do 3 sets of 3 with 10 kg, with both elbows going over together.",
     "thumb": "img/t-muscle-up-weighted-muscle-up-6a7f72.webp"
    },
    {
@@ -2010,7 +2061,8 @@ const STREAMS = [
     ],
     "mistake": "Legs dipping at the turn. Work on slow lowers with your legs up.",
     "alt": "L-sit above the bar at the top of a muscle-up, arms straight",
-    "n": 8,
+    "move_on": "You can do 3 in one set from a still hang, with your legs level from start to finish.",
+    "n": 9,
     "image": "img/muscle-up-969-l-sit-muscle-up-065b96.webp",
     "muscles": [
      "abs",
@@ -2042,7 +2094,6 @@ const STREAMS = [
       "alt": "L-sit muscle-up: top"
      }
     ],
-    "move_on": "You can do 3 in one set from a still hang, with your legs level from start to finish.",
     "thumb": "img/t-muscle-up-l-sit-muscle-up-065b96.webp"
    }
   ],
@@ -2062,12 +2113,6 @@ const STREAMS = [
    {
     "id": "straight-bar-dip",
     "name": "Straight-bar dips",
-    "type": "reps",
-    "moved_to": null
-   },
-   {
-    "id": "chest-to-bar",
-    "name": "Chest-to-bar pull-ups",
     "type": "reps",
     "moved_to": null
    },
@@ -3232,6 +3277,6 @@ const WARMUP = {
  ],
  "daily": true
 };
-const IMAGES = ["img/t-planche-pseudo-planche-push-up-6d3408.webp", "img/planche-962-pseudo-planche-push-up-6d3408.webp", "img/planche-521-pseudo-planche-push-up-1-af20ae.webp", "img/planche-521-pseudo-planche-push-up-2-952684.webp", "img/t-planche-tuck-planche-d5a938.webp", "img/planche-936-tuck-planche-d5a938.webp", "img/t-planche-tuck-planche-push-up-13de35.webp", "img/planche-514-tuck-planche-push-up-13de35.webp", "img/planche-865-tuck-planche-push-up-1-51848e.webp", "img/planche-865-tuck-planche-push-up-2-a1bff8.webp", "img/t-planche-advanced-tuck-planche-dfcd96.webp", "img/planche-916-advanced-tuck-planche-dfcd96.webp", "img/t-planche-advanced-tuck-planche-push-up-14bfd5.webp", "img/planche-193-advanced-tuck-planche-push-up-14bfd5.webp", "img/planche-469-advanced-tuck-planche-push-up-1-a111c6.webp", "img/planche-469-advanced-tuck-planche-push-up-2-c5340b.webp", "img/t-planche-one-leg-planche-826be6.webp", "img/planche-219-one-leg-planche-826be6.webp", "img/t-planche-straddle-planche-1e6da9.webp", "img/planche-362-straddle-planche-1e6da9.webp", "img/t-planche-planche-lower-9a139e.webp", "img/planche-965-planche-lower-9a139e.webp", "img/planche-447-planche-lower-1-f500ad.webp", "img/planche-447-planche-lower-2-c4d11e.webp", "img/planche-447-planche-lower-3-2f7bc5.webp", "img/t-planche-full-planche-91c7fb.webp", "img/planche-530-full-planche-91c7fb.webp", "img/t-handstand-push-up-pike-push-up-0efeb7.webp", "img/handstand-push-up-648-pike-push-up-0efeb7.webp", "img/handstand-push-up-442-pike-push-up-1-731503.webp", "img/handstand-push-up-442-pike-push-up-2-72d616.webp", "img/t-handstand-push-up-raised-pike-push-up-79a789.webp", "img/handstand-push-up-545-raised-pike-push-up-79a789.webp", "img/handstand-push-up-691-raised-pike-push-up-1-ed72dd.webp", "img/handstand-push-up-691-raised-pike-push-up-2-ee21bc.webp", "img/t-handstand-push-up-wall-handstand-push-up-447f29.webp", "img/handstand-push-up-618-wall-handstand-push-up-447f29.webp", "img/handstand-push-up-618-wall-handstand-push-up-1-f967e4.webp", "img/handstand-push-up-618-wall-handstand-push-up-2-672505.webp", "img/t-handstand-push-up-deep-wall-handstand-push-up-968ad7.webp", "img/handstand-push-up-203-deep-wall-handstand-push-up-968ad7.webp", "img/handstand-push-up-203-deep-wall-handstand-push-up-1-9c1633.webp", "img/handstand-push-up-203-deep-wall-handstand-push-up-2-653808.webp", "img/t-handstand-push-up-headstand-press-f241b4.webp", "img/handstand-push-up-156-headstand-press-f241b4.webp", "img/handstand-push-up-296-headstand-press-1-9718ce.webp", "img/handstand-push-up-296-headstand-press-2-8db3ad.webp", "img/t-handstand-push-up-free-handstand-lower-7caf3b.webp", "img/handstand-push-up-837-free-handstand-lower-7caf3b.webp", "img/handstand-push-up-36-free-handstand-lower-1-02eebc.webp", "img/handstand-push-up-36-free-handstand-lower-2-06e8a0.webp", "img/handstand-push-up-36-free-handstand-lower-3-6e8ea9.webp", "img/t-handstand-push-up-handstand-push-up-bbb01e.webp", "img/handstand-push-up-837-handstand-push-up-bbb01e.webp", "img/handstand-push-up-36-handstand-push-up-1-1441f1.webp", "img/handstand-push-up-36-handstand-push-up-2-91c010.webp", "img/handstand-push-up-36-handstand-push-up-3-8f7fbf.webp", "img/t-handstand-push-up-deep-handstand-push-up-5f26b3.webp", "img/handstand-push-up-170-deep-handstand-push-up-5f26b3.webp", "img/handstand-push-up-685-deep-handstand-push-up-1-5e9337.webp", "img/handstand-push-up-685-deep-handstand-push-up-2-c33963.webp", "img/handstand-push-up-685-deep-handstand-push-up-3-39c4bf.webp", "img/t-handstand-push-up-bent-arm-planche-9f5e69.webp", "img/handstand-push-up-552-bent-arm-planche-9f5e69.webp", "img/t-handstand-push-up-ninety-degree-lower-84f1f8.webp", "img/handstand-push-up-516-ninety-degree-lower-84f1f8.webp", "img/handstand-push-up-574-ninety-degree-lower-1-2567d1.webp", "img/handstand-push-up-574-ninety-degree-lower-2-c9d504.webp", "img/handstand-push-up-574-ninety-degree-lower-3-21ebeb.webp", "img/t-handstand-push-up-ninety-degree-push-up-4780c3.webp", "img/handstand-push-up-516-ninety-degree-push-up-4780c3.webp", "img/handstand-push-up-574-ninety-degree-push-up-1-09c76f.webp", "img/handstand-push-up-574-ninety-degree-push-up-2-17802a.webp", "img/handstand-push-up-574-ninety-degree-push-up-3-4656d8.webp", "img/t-front-lever-advanced-tuck-lever-e52bbc.webp", "img/front-lever-927-advanced-tuck-lever-e52bbc.webp", "img/t-front-lever-one-leg-lever-722341.webp", "img/front-lever-452-one-leg-lever-722341.webp", "img/t-front-lever-advanced-tuck-row-94baed.webp", "img/front-lever-18-advanced-tuck-row-94baed.webp", "img/front-lever-192-advanced-tuck-row-1-0f2174.webp", "img/front-lever-192-advanced-tuck-row-2-f1dc73.webp", "img/t-front-lever-lever-lower-ee2a4e.webp", "img/front-lever-778-lever-lower-ee2a4e.webp", "img/front-lever-867-lever-lower-1-c8bacb.webp", "img/front-lever-867-lever-lower-2-e43066.webp", "img/front-lever-867-lever-lower-3-29b21d.webp", "img/t-front-lever-straddle-front-lever-fee693.webp", "img/front-lever-879-straddle-front-lever-fee693.webp", "img/t-front-lever-full-front-lever-226169.webp", "img/front-lever-162-full-front-lever-226169.webp", "img/t-front-lever-front-lever-raise-3a63f5.webp", "img/front-lever-287-front-lever-raise-3a63f5.webp", "img/front-lever-787-front-lever-raise-1-7d4069.webp", "img/front-lever-787-front-lever-raise-2-97cee8.webp", "img/front-lever-787-front-lever-raise-3-ef8019.webp", "img/t-front-lever-straddle-lever-row-3d2e43.webp", "img/front-lever-8-straddle-lever-row-3d2e43.webp", "img/front-lever-538-straddle-lever-row-1-bba071.webp", "img/front-lever-538-straddle-lever-row-2-f0b112.webp", "img/t-front-lever-front-lever-pull-up-9359b3.webp", "img/front-lever-268-front-lever-pull-up-9359b3.webp", "img/front-lever-256-front-lever-pull-up-1-66499b.webp", "img/front-lever-256-front-lever-pull-up-2-44d872.webp", "img/t-muscle-up-muscle-up-3490dd.webp", "img/muscle-up-413-muscle-up-3490dd.webp", "img/muscle-up-764-muscle-up-1-9f2d88.webp", "img/muscle-up-764-muscle-up-2-7b11c0.webp", "img/muscle-up-764-muscle-up-3-69a0c6.webp", "img/muscle-up-764-muscle-up-4-f07a82.webp", "img/t-muscle-up-muscle-up-negative-7c1c00.webp", "img/muscle-up-293-muscle-up-negative-7c1c00.webp", "img/muscle-up-183-muscle-up-negative-1-a3d053.webp", "img/muscle-up-183-muscle-up-negative-2-b4d65c.webp", "img/muscle-up-183-muscle-up-negative-3-46ed62.webp", "img/t-muscle-up-false-grip-pull-up-3007bb.webp", "img/muscle-up-735-false-grip-pull-up-3007bb.webp", "img/muscle-up-260-false-grip-pull-up-1-96ac3c.webp", "img/muscle-up-260-false-grip-pull-up-2-ffa75d.webp", "img/t-muscle-up-strict-muscle-up-44a56b.webp", "img/muscle-up-293-strict-muscle-up-44a56b.webp", "img/muscle-up-577-strict-muscle-up-1-89a75c.webp", "img/muscle-up-577-strict-muscle-up-2-ca4f8f.webp", "img/muscle-up-577-strict-muscle-up-3-4e0be0.webp", "img/muscle-up-577-strict-muscle-up-4-47eae9.webp", "img/t-muscle-up-l-sit-pull-up-a8aaa9.webp", "img/muscle-up-9-l-sit-pull-up-a8aaa9.webp", "img/muscle-up-613-l-sit-pull-up-1-1340cc.webp", "img/muscle-up-613-l-sit-pull-up-2-ee3e9b.webp", "img/t-muscle-up-archer-pull-up-46b124.webp", "img/muscle-up-614-archer-pull-up-46b124.webp", "img/muscle-up-461-archer-pull-up-1-dc44a1.webp", "img/muscle-up-461-archer-pull-up-2-f985e8.webp", "img/t-muscle-up-weighted-muscle-up-6a7f72.webp", "img/muscle-up-548-weighted-muscle-up-6a7f72.webp", "img/muscle-up-962-weighted-muscle-up-1-cc5148.webp", "img/muscle-up-962-weighted-muscle-up-2-703dde.webp", "img/muscle-up-962-weighted-muscle-up-3-8c9b79.webp", "img/muscle-up-962-weighted-muscle-up-4-e635e5.webp", "img/t-muscle-up-l-sit-muscle-up-065b96.webp", "img/muscle-up-969-l-sit-muscle-up-065b96.webp", "img/muscle-up-586-l-sit-muscle-up-1-374692.webp", "img/muscle-up-586-l-sit-muscle-up-2-333692.webp", "img/muscle-up-586-l-sit-muscle-up-3-c555a2.webp", "img/muscle-up-586-l-sit-muscle-up-4-c1d77e.webp", "img/t-handstand-toe-pulls-b8d8af.webp", "img/handstand-992-toe-pulls-b8d8af.webp", "img/handstand-992-toe-pulls-1-6834d2.webp", "img/handstand-992-toe-pulls-2-65e0b1.webp", "img/t-handstand-still-handstand-10-ce4cbe.webp", "img/handstand-242-still-handstand-10-ce4cbe.webp", "img/handstand-609-still-handstand-10-bad-ec7fec.webp", "img/t-handstand-tuck-straddle-handstand-750922.webp", "img/handstand-566-tuck-straddle-handstand-750922.webp", "img/handstand-77-tuck-straddle-handstand-1-1d8de8.webp", "img/handstand-77-tuck-straddle-handstand-2-9bd48b.webp", "img/t-handstand-still-handstand-30-34dbec.webp", "img/handstand-333-still-handstand-30-34dbec.webp", "img/t-handstand-straddle-lower-2d9671.webp", "img/handstand-217-straddle-lower-2d9671.webp", "img/handstand-114-straddle-lower-1-96341a.webp", "img/handstand-114-straddle-lower-2-a22ef0.webp", "img/handstand-114-straddle-lower-3-8cc89d.webp", "img/t-handstand-l-sit-to-handstand-34fc84.webp", "img/handstand-281-l-sit-to-handstand-34fc84.webp", "img/handstand-394-l-sit-to-handstand-1-753cd5.webp", "img/handstand-394-l-sit-to-handstand-2-ae43dc.webp", "img/handstand-394-l-sit-to-handstand-3-187caf.webp", "img/handstand-394-l-sit-to-handstand-4-41b03e.webp", "img/t-handstand-still-handstand-60-a3e68c.webp", "img/handstand-588-still-handstand-60-a3e68c.webp", "img/t-handstand-handstand-weight-shift-23c400.webp", "img/handstand-6-handstand-weight-shift-23c400.webp", "img/handstand-679-handstand-weight-shift-1-22884d.webp", "img/handstand-679-handstand-weight-shift-2-fd0435.webp", "img/t-handstand-fingertip-handstand-52041d.webp", "img/handstand-675-fingertip-handstand-52041d.webp", "img/t-handstand-one-arm-handstand-426a9f.webp", "img/handstand-168-one-arm-handstand-426a9f.webp", "img/t-l-sit-l-sit-floor-941af0.webp", "img/l-sit-643-l-sit-floor-941af0.webp", "img/t-l-sit-pike-lift-2ded50.webp", "img/l-sit-52-pike-lift-2ded50.webp", "img/l-sit-469-pike-lift-1-45a531.webp", "img/l-sit-469-pike-lift-2-30ca1f.webp", "img/t-l-sit-toes-to-bar-fe2815.webp", "img/l-sit-74-toes-to-bar-fe2815.webp", "img/l-sit-274-toes-to-bar-1-b345b2.webp", "img/l-sit-274-toes-to-bar-2-6cc37f.webp", "img/t-l-sit-straddle-l-sit-d1b639.webp", "img/l-sit-952-straddle-l-sit-d1b639.webp", "img/t-l-sit-high-tuck-hold-7dbf3d.webp", "img/l-sit-462-high-tuck-hold-7dbf3d.webp", "img/t-l-sit-one-leg-v-sit-853aa3.webp", "img/l-sit-286-one-leg-v-sit-853aa3.webp", "img/t-l-sit-low-v-sit-baf280.webp", "img/l-sit-128-low-v-sit-baf280.webp", "img/t-l-sit-v-sit-e1c244.webp", "img/l-sit-640-v-sit-e1c244.webp", "img/t-warm-up-palm-rocks-9ec6c6.webp", "img/warm-up-489-palm-rocks-9ec6c6.webp", "img/warm-up-337-palm-rocks-9ec6c6.webp", "img/warm-up-337-palm-rocks-1-2e7279.webp", "img/warm-up-337-palm-rocks-2-339e47.webp", "img/t-warm-up-fingers-back-rocks-6f102d.webp", "img/warm-up-274-fingers-back-rocks-6f102d.webp", "img/warm-up-426-fingers-back-rocks-6f102d.webp", "img/warm-up-426-fingers-back-rocks-1-4c77b9.webp", "img/warm-up-426-fingers-back-rocks-2-a7b05d.webp", "img/t-warm-up-palm-lifts-ec3347.webp", "img/warm-up-285-palm-lifts-ec3347.webp", "img/warm-up-778-palm-lifts-ec3347.webp", "img/warm-up-778-palm-lifts-1-3aa5d0.webp", "img/warm-up-778-palm-lifts-2-c15118.webp", "img/t-warm-up-slow-push-ups-f49e61.webp", "img/warm-up-957-slow-push-ups-f49e61.webp", "img/warm-up-708-slow-push-ups-1-090b3b.webp", "img/warm-up-708-slow-push-ups-2-110b5b.webp"];
-const FILES = {"app.js": "f8c9f0e03787a3b6cf81", "core.js": "038c965ef7480abb68cd", "styles.css": "310dec11801b7c369b9c", "liquid.js": "cb3e0deb28a779374875", "gate.js": "fec2aeb65399f696d199", "style/satoshi.woff2": "e739aff9b4d02c264341", "style/mist.webp": "c7b5df9a2b31a2d94662", "manifest.webmanifest": "2fb979660de65f7bd5d8", "icons/apple-touch-icon.png": "570e02e9ab0c9bad8b4d", "icons/icon-192.png": "465a63aee0660033a5eb", "icons/mark.svg": "5588e0e205cd2d78908f", "index.html": "c3f4dd9febd37bf6e1de"};
-const VERSION = 'da78db0665';
+const IMAGES = ["img/t-planche-pseudo-planche-push-up-6d3408.webp", "img/planche-962-pseudo-planche-push-up-6d3408.webp", "img/planche-521-pseudo-planche-push-up-1-af20ae.webp", "img/planche-521-pseudo-planche-push-up-2-952684.webp", "img/t-planche-tuck-planche-d5a938.webp", "img/planche-936-tuck-planche-d5a938.webp", "img/t-planche-tuck-planche-push-up-13de35.webp", "img/planche-514-tuck-planche-push-up-13de35.webp", "img/planche-865-tuck-planche-push-up-1-51848e.webp", "img/planche-865-tuck-planche-push-up-2-a1bff8.webp", "img/t-planche-advanced-tuck-planche-dfcd96.webp", "img/planche-916-advanced-tuck-planche-dfcd96.webp", "img/t-planche-advanced-tuck-planche-push-up-14bfd5.webp", "img/planche-193-advanced-tuck-planche-push-up-14bfd5.webp", "img/planche-469-advanced-tuck-planche-push-up-1-a111c6.webp", "img/planche-469-advanced-tuck-planche-push-up-2-c5340b.webp", "img/t-planche-one-leg-planche-826be6.webp", "img/planche-219-one-leg-planche-826be6.webp", "img/t-planche-straddle-planche-1e6da9.webp", "img/planche-362-straddle-planche-1e6da9.webp", "img/t-planche-planche-lower-9a139e.webp", "img/planche-965-planche-lower-9a139e.webp", "img/planche-447-planche-lower-1-f500ad.webp", "img/planche-447-planche-lower-2-c4d11e.webp", "img/planche-447-planche-lower-3-2f7bc5.webp", "img/t-planche-full-planche-91c7fb.webp", "img/planche-530-full-planche-91c7fb.webp", "img/t-handstand-push-up-pike-push-up-0efeb7.webp", "img/handstand-push-up-648-pike-push-up-0efeb7.webp", "img/handstand-push-up-442-pike-push-up-1-731503.webp", "img/handstand-push-up-442-pike-push-up-2-72d616.webp", "img/t-handstand-push-up-raised-pike-push-up-79a789.webp", "img/handstand-push-up-545-raised-pike-push-up-79a789.webp", "img/handstand-push-up-691-raised-pike-push-up-1-ed72dd.webp", "img/handstand-push-up-691-raised-pike-push-up-2-ee21bc.webp", "img/t-handstand-push-up-wall-handstand-push-up-447f29.webp", "img/handstand-push-up-618-wall-handstand-push-up-447f29.webp", "img/handstand-push-up-618-wall-handstand-push-up-1-f967e4.webp", "img/handstand-push-up-618-wall-handstand-push-up-2-672505.webp", "img/t-handstand-push-up-deep-wall-handstand-push-up-968ad7.webp", "img/handstand-push-up-203-deep-wall-handstand-push-up-968ad7.webp", "img/handstand-push-up-203-deep-wall-handstand-push-up-1-9c1633.webp", "img/handstand-push-up-203-deep-wall-handstand-push-up-2-653808.webp", "img/t-handstand-push-up-headstand-press-f241b4.webp", "img/handstand-push-up-156-headstand-press-f241b4.webp", "img/handstand-push-up-296-headstand-press-1-9718ce.webp", "img/handstand-push-up-296-headstand-press-2-8db3ad.webp", "img/t-handstand-push-up-free-handstand-lower-7caf3b.webp", "img/handstand-push-up-837-free-handstand-lower-7caf3b.webp", "img/handstand-push-up-36-free-handstand-lower-1-02eebc.webp", "img/handstand-push-up-36-free-handstand-lower-2-06e8a0.webp", "img/handstand-push-up-36-free-handstand-lower-3-6e8ea9.webp", "img/t-handstand-push-up-handstand-push-up-bbb01e.webp", "img/handstand-push-up-837-handstand-push-up-bbb01e.webp", "img/handstand-push-up-36-handstand-push-up-1-1441f1.webp", "img/handstand-push-up-36-handstand-push-up-2-91c010.webp", "img/handstand-push-up-36-handstand-push-up-3-8f7fbf.webp", "img/t-handstand-push-up-deep-handstand-push-up-5f26b3.webp", "img/handstand-push-up-170-deep-handstand-push-up-5f26b3.webp", "img/handstand-push-up-685-deep-handstand-push-up-1-5e9337.webp", "img/handstand-push-up-685-deep-handstand-push-up-2-c33963.webp", "img/handstand-push-up-685-deep-handstand-push-up-3-39c4bf.webp", "img/t-handstand-push-up-bent-arm-planche-9f5e69.webp", "img/handstand-push-up-552-bent-arm-planche-9f5e69.webp", "img/t-handstand-push-up-ninety-degree-lower-84f1f8.webp", "img/handstand-push-up-516-ninety-degree-lower-84f1f8.webp", "img/handstand-push-up-574-ninety-degree-lower-1-2567d1.webp", "img/handstand-push-up-574-ninety-degree-lower-2-c9d504.webp", "img/handstand-push-up-574-ninety-degree-lower-3-21ebeb.webp", "img/t-handstand-push-up-ninety-degree-push-up-4780c3.webp", "img/handstand-push-up-516-ninety-degree-push-up-4780c3.webp", "img/handstand-push-up-574-ninety-degree-push-up-1-09c76f.webp", "img/handstand-push-up-574-ninety-degree-push-up-2-17802a.webp", "img/handstand-push-up-574-ninety-degree-push-up-3-4656d8.webp", "img/t-front-lever-advanced-tuck-lever-e52bbc.webp", "img/front-lever-927-advanced-tuck-lever-e52bbc.webp", "img/t-front-lever-one-leg-lever-722341.webp", "img/front-lever-452-one-leg-lever-722341.webp", "img/t-front-lever-advanced-tuck-row-94baed.webp", "img/front-lever-18-advanced-tuck-row-94baed.webp", "img/front-lever-192-advanced-tuck-row-1-0f2174.webp", "img/front-lever-192-advanced-tuck-row-2-f1dc73.webp", "img/t-front-lever-lever-lower-ee2a4e.webp", "img/front-lever-778-lever-lower-ee2a4e.webp", "img/front-lever-867-lever-lower-1-c8bacb.webp", "img/front-lever-867-lever-lower-2-e43066.webp", "img/front-lever-867-lever-lower-3-29b21d.webp", "img/t-front-lever-straddle-front-lever-fee693.webp", "img/front-lever-879-straddle-front-lever-fee693.webp", "img/t-front-lever-full-front-lever-226169.webp", "img/front-lever-162-full-front-lever-226169.webp", "img/t-front-lever-front-lever-raise-3a63f5.webp", "img/front-lever-287-front-lever-raise-3a63f5.webp", "img/front-lever-787-front-lever-raise-1-7d4069.webp", "img/front-lever-787-front-lever-raise-2-97cee8.webp", "img/front-lever-787-front-lever-raise-3-ef8019.webp", "img/t-front-lever-straddle-lever-row-3d2e43.webp", "img/front-lever-8-straddle-lever-row-3d2e43.webp", "img/front-lever-538-straddle-lever-row-1-bba071.webp", "img/front-lever-538-straddle-lever-row-2-f0b112.webp", "img/t-front-lever-front-lever-pull-up-9359b3.webp", "img/front-lever-268-front-lever-pull-up-9359b3.webp", "img/front-lever-256-front-lever-pull-up-1-66499b.webp", "img/front-lever-256-front-lever-pull-up-2-44d872.webp", "img/t-muscle-up-chest-to-bar-56cd28.webp", "img/muscle-up-378-chest-to-bar-56cd28.webp", "img/muscle-up-395-chest-to-bar-1-1173ff.webp", "img/muscle-up-395-chest-to-bar-2-6ce01d.webp", "img/t-muscle-up-muscle-up-negative-7c1c00.webp", "img/muscle-up-293-muscle-up-negative-7c1c00.webp", "img/muscle-up-183-muscle-up-negative-1-a3d053.webp", "img/muscle-up-183-muscle-up-negative-2-b4d65c.webp", "img/muscle-up-183-muscle-up-negative-3-46ed62.webp", "img/t-muscle-up-muscle-up-3490dd.webp", "img/muscle-up-413-muscle-up-3490dd.webp", "img/muscle-up-764-muscle-up-1-9f2d88.webp", "img/muscle-up-764-muscle-up-2-7b11c0.webp", "img/muscle-up-764-muscle-up-3-69a0c6.webp", "img/muscle-up-764-muscle-up-4-f07a82.webp", "img/t-muscle-up-false-grip-pull-up-3007bb.webp", "img/muscle-up-735-false-grip-pull-up-3007bb.webp", "img/muscle-up-260-false-grip-pull-up-1-96ac3c.webp", "img/muscle-up-260-false-grip-pull-up-2-ffa75d.webp", "img/t-muscle-up-strict-muscle-up-44a56b.webp", "img/muscle-up-293-strict-muscle-up-44a56b.webp", "img/muscle-up-577-strict-muscle-up-1-89a75c.webp", "img/muscle-up-577-strict-muscle-up-2-ca4f8f.webp", "img/muscle-up-577-strict-muscle-up-3-4e0be0.webp", "img/muscle-up-577-strict-muscle-up-4-47eae9.webp", "img/t-muscle-up-l-sit-pull-up-a8aaa9.webp", "img/muscle-up-9-l-sit-pull-up-a8aaa9.webp", "img/muscle-up-613-l-sit-pull-up-1-1340cc.webp", "img/muscle-up-613-l-sit-pull-up-2-ee3e9b.webp", "img/t-muscle-up-archer-pull-up-46b124.webp", "img/muscle-up-614-archer-pull-up-46b124.webp", "img/muscle-up-461-archer-pull-up-1-dc44a1.webp", "img/muscle-up-461-archer-pull-up-2-f985e8.webp", "img/t-muscle-up-weighted-muscle-up-6a7f72.webp", "img/muscle-up-548-weighted-muscle-up-6a7f72.webp", "img/muscle-up-962-weighted-muscle-up-1-cc5148.webp", "img/muscle-up-962-weighted-muscle-up-2-703dde.webp", "img/muscle-up-962-weighted-muscle-up-3-8c9b79.webp", "img/muscle-up-962-weighted-muscle-up-4-e635e5.webp", "img/t-muscle-up-l-sit-muscle-up-065b96.webp", "img/muscle-up-969-l-sit-muscle-up-065b96.webp", "img/muscle-up-586-l-sit-muscle-up-1-374692.webp", "img/muscle-up-586-l-sit-muscle-up-2-333692.webp", "img/muscle-up-586-l-sit-muscle-up-3-c555a2.webp", "img/muscle-up-586-l-sit-muscle-up-4-c1d77e.webp", "img/t-handstand-toe-pulls-b8d8af.webp", "img/handstand-992-toe-pulls-b8d8af.webp", "img/handstand-992-toe-pulls-1-6834d2.webp", "img/handstand-992-toe-pulls-2-65e0b1.webp", "img/t-handstand-still-handstand-10-ce4cbe.webp", "img/handstand-242-still-handstand-10-ce4cbe.webp", "img/handstand-609-still-handstand-10-bad-ec7fec.webp", "img/t-handstand-tuck-straddle-handstand-750922.webp", "img/handstand-566-tuck-straddle-handstand-750922.webp", "img/handstand-77-tuck-straddle-handstand-1-1d8de8.webp", "img/handstand-77-tuck-straddle-handstand-2-9bd48b.webp", "img/t-handstand-still-handstand-30-34dbec.webp", "img/handstand-333-still-handstand-30-34dbec.webp", "img/t-handstand-straddle-lower-2d9671.webp", "img/handstand-217-straddle-lower-2d9671.webp", "img/handstand-114-straddle-lower-1-96341a.webp", "img/handstand-114-straddle-lower-2-a22ef0.webp", "img/handstand-114-straddle-lower-3-8cc89d.webp", "img/t-handstand-l-sit-to-handstand-34fc84.webp", "img/handstand-281-l-sit-to-handstand-34fc84.webp", "img/handstand-394-l-sit-to-handstand-1-753cd5.webp", "img/handstand-394-l-sit-to-handstand-2-ae43dc.webp", "img/handstand-394-l-sit-to-handstand-3-187caf.webp", "img/handstand-394-l-sit-to-handstand-4-41b03e.webp", "img/t-handstand-still-handstand-60-a3e68c.webp", "img/handstand-588-still-handstand-60-a3e68c.webp", "img/t-handstand-handstand-weight-shift-23c400.webp", "img/handstand-6-handstand-weight-shift-23c400.webp", "img/handstand-679-handstand-weight-shift-1-22884d.webp", "img/handstand-679-handstand-weight-shift-2-fd0435.webp", "img/t-handstand-fingertip-handstand-52041d.webp", "img/handstand-675-fingertip-handstand-52041d.webp", "img/t-handstand-one-arm-handstand-426a9f.webp", "img/handstand-168-one-arm-handstand-426a9f.webp", "img/t-l-sit-l-sit-floor-941af0.webp", "img/l-sit-643-l-sit-floor-941af0.webp", "img/t-l-sit-pike-lift-2ded50.webp", "img/l-sit-52-pike-lift-2ded50.webp", "img/l-sit-469-pike-lift-1-45a531.webp", "img/l-sit-469-pike-lift-2-30ca1f.webp", "img/t-l-sit-toes-to-bar-fe2815.webp", "img/l-sit-74-toes-to-bar-fe2815.webp", "img/l-sit-274-toes-to-bar-1-b345b2.webp", "img/l-sit-274-toes-to-bar-2-6cc37f.webp", "img/t-l-sit-straddle-l-sit-d1b639.webp", "img/l-sit-952-straddle-l-sit-d1b639.webp", "img/t-l-sit-high-tuck-hold-7dbf3d.webp", "img/l-sit-462-high-tuck-hold-7dbf3d.webp", "img/t-l-sit-one-leg-v-sit-853aa3.webp", "img/l-sit-286-one-leg-v-sit-853aa3.webp", "img/t-l-sit-low-v-sit-baf280.webp", "img/l-sit-128-low-v-sit-baf280.webp", "img/t-l-sit-v-sit-e1c244.webp", "img/l-sit-640-v-sit-e1c244.webp", "img/t-warm-up-palm-rocks-9ec6c6.webp", "img/warm-up-489-palm-rocks-9ec6c6.webp", "img/warm-up-337-palm-rocks-9ec6c6.webp", "img/warm-up-337-palm-rocks-1-2e7279.webp", "img/warm-up-337-palm-rocks-2-339e47.webp", "img/t-warm-up-fingers-back-rocks-6f102d.webp", "img/warm-up-274-fingers-back-rocks-6f102d.webp", "img/warm-up-426-fingers-back-rocks-6f102d.webp", "img/warm-up-426-fingers-back-rocks-1-4c77b9.webp", "img/warm-up-426-fingers-back-rocks-2-a7b05d.webp", "img/t-warm-up-palm-lifts-ec3347.webp", "img/warm-up-285-palm-lifts-ec3347.webp", "img/warm-up-778-palm-lifts-ec3347.webp", "img/warm-up-778-palm-lifts-1-3aa5d0.webp", "img/warm-up-778-palm-lifts-2-c15118.webp", "img/t-warm-up-slow-push-ups-f49e61.webp", "img/warm-up-957-slow-push-ups-f49e61.webp", "img/warm-up-708-slow-push-ups-1-090b3b.webp", "img/warm-up-708-slow-push-ups-2-110b5b.webp"];
+const FILES = {"app.js": "f8c9f0e03787a3b6cf81", "core.js": "038c965ef7480abb68cd", "styles.css": "310dec11801b7c369b9c", "liquid.js": "cb3e0deb28a779374875", "gate.js": "fec2aeb65399f696d199", "style/satoshi.woff2": "e739aff9b4d02c264341", "style/mist.webp": "c7b5df9a2b31a2d94662", "manifest.webmanifest": "2fb979660de65f7bd5d8", "icons/apple-touch-icon.png": "570e02e9ab0c9bad8b4d", "icons/icon-192.png": "465a63aee0660033a5eb", "icons/mark.svg": "5588e0e205cd2d78908f", "index.html": "f5c0992f6dd05c704c0a"};
+const VERSION = '245c940870';
